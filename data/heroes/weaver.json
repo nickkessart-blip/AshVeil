@@ -1,0 +1,184 @@
+{
+  "id": "weaver",
+  "name": "Ткач Шёпота",
+  "role": "woodsman",
+  "lore": "Слышит шёпот корней. Его яды и сети убивают медленно, но неизбежно.",
+  "portrait": "assets/portraits/weaver.webp",
+  "stats": {
+    "maxHp": 580,
+    "hpRegen": 3.0,
+    "attackDamage": 42,
+    "attackSpeed": 1.1,
+    "attackRange": 6.5,
+    "moveSpeed": 5.8,
+    "armor": 10,
+    "magicResist": 10,
+    "manaMax": 300,
+    "manaRegen": 6
+  },
+  "abilities": {
+    "lmb": {
+      "id": "thorn_shot",
+      "name": "Терновый выстрел",
+      "template": "projectile",
+      "params": {
+        "range": 6.5,
+        "damage": 45,
+        "speed": 26
+      }
+    },
+    "rmb": {
+      "id": "spore_cloud",
+      "name": "Споровое облако",
+      "description": "Зона с ядовитыми спорами.",
+      "template": "aoe_circle",
+      "params": {
+        "range": 6.5,
+        "radius": 2.2,
+        "damage": 55,
+        "burnDps": 15,
+        "burnDur": 3,
+        "cooldown": 7,
+        "manaCost": 40,
+        "delay": 0.45
+      }
+    },
+    "q": {
+      "id": "root_cone",
+      "name": "Корневой плеть",
+      "description": "Конус корней, замедляет.",
+      "template": "cone",
+      "params": {
+        "range": 6,
+        "arcDeg": 80,
+        "damage": 40,
+        "slowPct": 0.35,
+        "slowDur": 2,
+        "cooldown": 10,
+        "manaCost": 35
+      }
+    },
+    "e": {
+      "id": "symbiosis",
+      "name": "Симбиоз",
+      "description": "Переключение режима LMB: яд (burn) / корни (slow).",
+      "template": "toggle",
+      "params": {
+        "cooldown": 1,
+        "manaCost": 0
+      }
+    },
+    "f": {
+      "id": "withering",
+      "name": "Увядание",
+      "description": "Широкий конус порчи: яд, корни, замедление.",
+      "template": "cone",
+      "params": {
+        "range": 7,
+        "arcDeg": 100,
+        "damage": 120,
+        "burnDps": 25,
+        "burnDur": 4,
+        "slowPct": 0.4,
+        "slowDur": 3,
+        "cooldown": 70,
+        "manaCost": 110,
+        "unlockLevel": 6
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      {
+        "id": "weaver_rmb_radius",
+        "name": "Пышные споры",
+        "description": "Радиус RMB +0.8."
+      },
+      {
+        "id": "weaver_q_slow",
+        "name": "Цепкие корни",
+        "description": "Замедление Q +10%."
+      },
+      {
+        "id": "weaver_hp",
+        "name": "Живая кора",
+        "description": "+60 HP."
+      }
+    ],
+    "6": [
+      {
+        "id": "weaver_rmb_burn",
+        "name": "Едкий яд",
+        "description": "Горение RMB +8 DPS."
+      },
+      {
+        "id": "weaver_q_dmg",
+        "name": "Острые шипы",
+        "description": "Урон Q +20."
+      },
+      {
+        "id": "weaver_ms",
+        "name": "Ветряной шаг",
+        "description": "+0.5 скорости движения."
+      }
+    ],
+    "9": [
+      {
+        "id": "weaver_f_wide",
+        "name": "Широкий увяд",
+        "description": "Дуга F +20°."
+      },
+      {
+        "id": "weaver_lmb_dmg",
+        "name": "Острые иглы",
+        "description": "Урон LMB +15."
+      },
+      {
+        "id": "weaver_mana",
+        "name": "Резерв сил",
+        "description": "+60 маны."
+      }
+    ],
+    "12": [
+      {
+        "id": "weaver_f_cd",
+        "name": "Вечное увядание",
+        "description": "КД F −15с."
+      },
+      {
+        "id": "weaver_rmb_cd",
+        "name": "Густые споры",
+        "description": "КД RMB −2с."
+      },
+      {
+        "id": "weaver_armor",
+        "name": "Толстая кора",
+        "description": "+5 брони."
+      }
+    ],
+    "15": [
+      {
+        "id": "weaver_f_root",
+        "name": "Абсолютные корни",
+        "description": "F оглушает на 0.6с."
+      },
+      {
+        "id": "weaver_q_wide",
+        "name": "Широкие корни",
+        "description": "Дуга Q +30°."
+      },
+      {
+        "id": "weaver_poison_master",
+        "name": "Мастер яда",
+        "description": "LMB в режиме яда: burn 15/2с."
+      }
+    ]
+  },
+  "skins": [
+    {
+      "id": "default",
+      "name": "Ткач",
+      "rarity": "common"
+    }
+  ]
+}
