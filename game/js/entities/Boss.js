@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Unit } from './Unit.js';
 import { BOSS } from '../config.js';
+import {hasLineOfFire} from '../combat/Targeting.js';
 
 // Neutral siege construct. The gameplay slot is still named "boss" in balance
 // data for backwards compatibility, but the presentation is now industrial / sci-fi.
@@ -15,9 +16,11 @@ export class Boss extends Unit {
       faction: 'neutral'
     });
     this.isBoss = true;
+    this._body.visible=false;
     this.damage = BOSS.damage;
     this.range = BOSS.range;
-    this.attackCooldownMax = 1.8;
+    this.attackCooldownMax = BOSS.attackCooldown;
+    this.pending=null;this.idleTime=0;this.engaged=false;
     this.attackCooldown = 0;
     this.mesh.name = 'neutral-siege-core';
     this._pulse = 0;
@@ -72,50 +75,29 @@ export class Boss extends Unit {
   }
 
   update(dt, opts = {}) {
-    const { heightmap, enemies, onHit, vfx } = opts;
-
-    const groundY = heightmap.getHeightAt(this.position.x, this.position.z);
-    this.position.y = groundY;
-    this.mesh.position.set(this.position.x, groundY, this.position.z);
-    this.shadow.setPosition(this.position.x, groundY, this.position.z);
-
-    this._pulse += dt;
-    if (this._ring) this._ring.rotation.z += dt * 0.65;
-    if (this._core) {
-      const s = 1 + Math.sin(this._pulse * 4) * 0.06;
-      this._core.scale.setScalar(s);
-    }
-
-    if (this.attackCooldown > 0) this.attackCooldown -= dt;
-    if (this.hp <= 0) return;
-
-    let target = null;
-    let bestDist = this.range;
-    for (const e of enemies) {
-      if (e === this || !e || e.hp <= 0 || e.faction === 'neutral') continue;
-      const dx = e.position.x - this.position.x;
-      const dz = e.position.z - this.position.z;
-      const d = Math.hypot(dx, dz);
-      if (d < bestDist) {
-        bestDist = d;
-        target = e;
+    const {heightmap,enemies=[],onHit,vfx}=opts;
+    const gy=heightmap.getHeightAt(this.position.x,this.position.z);
+    this.position.y=gy;this.mesh.position.set(this.position.x,gy,this.position.z);this.shadow.setPosition(this.position.x,gy,this.position.z);
+    if(this.hp<=0){this.pending=null;return;}
+    this._pulse+=dt;if(this._ring)this._ring.rotation.z+=dt*.65;
+    if(this._core)this._core.scale.setScalar(1+Math.sin(this._pulse*4)*.06);
+    this.attackCooldown=Math.max(0,this.attackCooldown-dt);
+    const candidates=enemies.filter(e=>e!==this&&e.hp>0&&!e.isDead&&['blue','red'].includes(e.faction)&&this.position.distanceTo(e.position)<=BOSS.aggroRange&&hasLineOfFire(heightmap,this,e));
+    const attacker=this.lastAttacker;
+    if(candidates.some(e=>e===attacker||e.position.distanceTo(this.position)<=this.range))this.engaged=true;
+    if(this.pending){
+      this.pending.remaining-=dt;
+      if(this.pending.remaining<=0){const impact=this.pending;this.pending=null;
+        for(const e of candidates)if(Math.hypot(e.position.x-impact.x,e.position.z-impact.z)<=impact.radius+(e.radius||.4))onHit?.(e,this.damage,this);
+        vfx?.burst({x:impact.x,y:gy+.1,z:impact.z},0xff8a24,12);
       }
     }
-
-    if (target) {
-      this.mesh.rotation.y = Math.atan2(target.position.x - this.position.x, target.position.z - this.position.z);
-      if (this.attackCooldown <= 0) {
-        if (onHit) onHit(target, this.damage, this);
-        if (vfx) {
-          vfx.beam(
-            { x: this.position.x, y: this.position.y + 1.65, z: this.position.z },
-            { x: target.position.x, y: target.position.y + 1.0, z: target.position.z },
-            0xff8a24
-          );
-          vfx.burst({ x: target.position.x, y: target.position.y + 1, z: target.position.z }, 0xff8a24, 8);
-        }
-        this.attackCooldown = this.attackCooldownMax;
-      }
-    }
+    if(!candidates.length){this.idleTime+=dt;if(this.idleTime>=BOSS.resetDelay){this.hp=Math.min(this.maxHp,this.hp+this.maxHp*BOSS.resetRegen*dt);this.engaged=false;this.pending=null;}return;}
+    this.idleTime=0;if(!this.engaged||this.pending||this.attackCooldown>0)return;
+    const target=candidates.includes(attacker)?attacker:candidates.sort((a,b)=>a.position.distanceTo(this.position)-b.position.distanceTo(this.position))[0];
+    this.mesh.rotation.y=Math.atan2(target.position.x-this.position.x,target.position.z-this.position.z);
+    this.pending={x:target.position.x,z:target.position.z,radius:BOSS.blastRadius,remaining:BOSS.telegraphDuration};
+    vfx?.zone({x:this.pending.x,y:heightmap.getHeightAt(this.pending.x,this.pending.z),z:this.pending.z},BOSS.blastRadius,BOSS.telegraphDuration,0xff6844);
+    this.attackCooldown=this.attackCooldownMax;
   }
 }

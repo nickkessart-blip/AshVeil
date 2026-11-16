@@ -1,6 +1,7 @@
 import {abilityIcon} from './Icons.js';
 import { LoadoutScreen } from './LoadoutScreen.js';
 import { Loadout } from '../systems/Loadout.js';
+import {ClientSave} from '../systems/ClientSave.js';
 import { ClientProfile } from '../systems/ClientProfile.js';
 export class MainMenu {
   constructor(audio) {
@@ -9,6 +10,14 @@ export class MainMenu {
     this.selectedIndex = 0;
     this.root = document.getElementById('main-menu');
     this.onHeroChange = null;
+  }
+
+  setLoading(loading) {
+    this.root.setAttribute('aria-busy', String(loading));
+    for (const id of ['mm-btn-play','mm-btn-training']) {
+      const button=this.root.querySelector('#'+id);if(button)button.disabled=loading;
+    }
+    this.root.querySelector('#mm-loading')?.classList.toggle('hidden',!loading);
   }
 
   show(heroes, onHeroChange) {
@@ -29,6 +38,8 @@ export class MainMenu {
       this.root.style.visibility = 'visible';
 
       const playBtn = this.root.querySelector('#mm-btn-play');
+      let trainingBtn=this.root.querySelector('#mm-btn-training');if(!trainingBtn){trainingBtn=document.createElement('button');trainingBtn.id='mm-btn-training';trainingBtn.textContent='ОБУЧЕНИЕ · STRIKER';playBtn.before(trainingBtn);}
+      trainingBtn.onclick=()=>{this.training=true;this.root.classList.add('hidden');this.root.style.display='none';resolve('striker');};
       if (playBtn) {
         playBtn.onclick = () => {
           if (this.audio) this.audio.playUIClick();
@@ -45,6 +56,7 @@ export class MainMenu {
   }
 
   _wireTabs() {
+    const tabs=this.root.querySelectorAll('.mm-tab');tabs[1].textContent='ИНСТРУКТАЖ';tabs[2].textContent='КАТАЛОГ';tabs[4].textContent='СНАРЯЖЕНИЕ';
     document.getElementById('mm-catalog-count').textContent=Loadout.catalog.items.length;
     document.getElementById('mm-presets-count').textContent=Loadout.catalog.presets.length;
     const names=['group','missions','shop','arsenal','crafting','loadouts','profile'];
@@ -59,9 +71,12 @@ export class MainMenu {
     const esc=LoadoutScreen.esc,profile=ClientProfile.read(),root=document.getElementById('client-panel');
     let title,body;
     if(page==='group'){title='ЛОКАЛЬНАЯ ГРУППА';body='<p>Режим 5 × 5: вы и четыре союзных бота против пяти противников.</p><div class="client-roster">'+this.heroes.map(h=>'<div><b>'+esc(h.name)+'</b><span>'+esc(h.role)+'</span></div>').join('')+'</div><p>Выберите стража в арсенале. Состав остальных участников формируется перед матчем.</p>';}
-    if(page==='missions'){title='БОЕВОЙ ПРОТОКОЛ';body='<ol><li>Сопровождайте союзных дронов по одной из трёх линий.</li><li>Получайте общий командный опыт за уничтожение противников.</li><li>На уровнях 1 / 3 / 6 / 9 / 12 / 15 выбирайте модуль A–F из своего набора.</li><li>На шестом уровне открывается ультимейт на R.</li><li>Разрушайте турели и вражеский Нексус. Нейтральный Голем появляется на пятой минуте.</li></ol><p>Операция ограничена двадцатью минутами. Это офлайн-матч; внешние задания и серверная экономика не подключены.</p>';}
-    if(page==='profile'){title='ПРОФИЛЬ ОПЕРАТОРА';body='<div class="client-profile-stats"><div><b>'+profile.totalMatches+'</b><span>БОЁВ</span></div><div><b>'+profile.wins+'</b><span>ПОБЕД</span></div><div><b>3</b><span>НАБОРА</span></div></div><h3>ПОСЛЕДНИЕ ОПЕРАЦИИ</h3>'+(profile.history.length?'<div class="client-history">'+profile.history.map(m=>'<div><strong class="'+(m.win?'win':'loss')+'">'+(m.win?'ПОБЕДА':'ПОРАЖЕНИЕ')+'</strong><span>'+esc(m.heroName)+'</span><span>'+m.kills+' / '+m.deaths+'</span><span>'+Math.floor(m.time/60)+':'+String(Math.floor(m.time%60)).padStart(2,'0')+'</span></div>').join('')+'</div>':'<p>Завершите первый бой, чтобы он появился в истории.</p>');}
-    root.innerHTML='<section class="client-modal"><button class="client-close" aria-label="Закрыть">×</button><span class="tier-kicker">ASH VEIL / 3.5.0</span><h2>'+title+'</h2>'+body+'<button class="lo-btn lo-btn-primary client-back">В АРСЕНАЛ</button></section>';root.classList.remove('hidden');const close=()=>{root.classList.add('hidden');root.innerHTML='';window.removeEventListener('keydown',onKey);};const onKey=e=>{if(e.code==='Escape')close();};window.addEventListener('keydown',onKey);root.querySelector('.client-close').onclick=close;root.querySelector('.client-back').onclick=close;root.onclick=e=>{if(e.target===root)close();};
+    if(page==='missions'){title='БОЕВОЙ ПРОТОКОЛ';body='<ol><li>Сопровождайте союзных дронов по одной из трёх линий.</li><li>Получайте общий командный опыт за уничтожение противников.</li><li>На уровнях 1 / 3 / 6 / 9 / 12 / 15 выбирайте модуль A–F из своего набора.</li><li>На шестом уровне открывается ультимейт на R.</li><li>Разрушайте турели и вражеский Нексус. Осадный конструкт появляется на третьей минуте; затем повторяется через три минуты после уничтожения. Прорвите обе башни одной линии, чтобы открыть Нексус.</li></ol><p>Операция ограничена двадцатью минутами. Это офлайн-матч; внешние задания и серверная экономика не подключены.</p>';}
+    if(page==='profile'){title='ПРОФИЛЬ ОПЕРАТОРА';body='<div class="client-profile-stats"><div><b>'+profile.totalMatches+'</b><span>БОЁВ</span></div><div><b>'+profile.wins+'</b><span>ПОБЕД</span></div><div><b>3</b><span>НАБОРА</span></div></div><h3>ПОСЛЕДНИЕ ОПЕРАЦИИ</h3>'+(profile.history.length?'<div class="client-history">'+profile.history.map(m=>'<div><strong class="'+(m.win?'win':'loss')+'">'+(m.win===null?'НИЧЬЯ':m.win?'ПОБЕДА':'ПОРАЖЕНИЕ')+'</strong><span>'+esc(m.heroName)+'</span><span>'+m.kills+' / '+m.deaths+'</span><span>'+Math.floor(m.time/60)+':'+String(Math.floor(m.time%60)).padStart(2,'0')+'</span></div>').join('')+'</div>':'<p>Завершите первый бой, чтобы он появился в истории.</p>');}
+    if(page==='profile')body+='<h3>РЕЗЕРВНАЯ КОПИЯ</h3><p>Скачайте копию профиля, наборов и настроек. При смене локального адреса запуска её можно загрузить обратно. Импорт заменит текущие локальные данные.</p><button id="save-export" class="lo-btn">СКАЧАТЬ КОПИЮ</button> <label class="lo-btn">ЗАГРУЗИТЬ И ЗАМЕНИТЬ<input id="save-import" type="file" accept=".json,application/json" hidden></label><p id="save-feedback" role="status"></p>';
+    root.innerHTML='<section class="client-modal"><button class="client-close" aria-label="Закрыть">×</button><span class="tier-kicker">ASH VEIL / 3.6.0</span><h2>'+title+'</h2>'+body+'<button class="lo-btn lo-btn-primary client-back">В АРСЕНАЛ</button></section>';root.classList.remove('hidden');const close=()=>{root.classList.add('hidden');root.innerHTML='';window.removeEventListener('keydown',onKey);};const onKey=e=>{if(e.code==='Escape')close();};window.addEventListener('keydown',onKey);root.querySelector('.client-close').onclick=close;root.querySelector('.client-back').onclick=close;root.onclick=e=>{if(e.target===root)close();};
+    const exportButton=root.querySelector('#save-export');if(exportButton)exportButton.onclick=()=>ClientSave.download();
+    const importInput=root.querySelector('#save-import');if(importInput)importInput.onchange=async()=>{const feedback=root.querySelector('#save-feedback');try{const file=importInput.files[0];if(!file)return;if(file.size>1048576)throw Error('Файл слишком большой');ClientSave.import(await file.text());feedback.textContent='Копия загружена. Перезапустите игру, чтобы применить все настройки.';}catch(e){feedback.textContent='Не удалось загрузить копию: '+e.message;}};
   }
 
   _renderCarousel() {

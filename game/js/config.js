@@ -1,6 +1,6 @@
 import balance from './generated/balance-data.js';
 
-export const BUILD_VERSION = '3.5.0-portable';
+export const BUILD_VERSION = '3.6.0-portable';
 
 export const MAP_W = 160;
 export const MAP_H = 160;
@@ -38,11 +38,11 @@ export const DAYNIGHT = {
   period: 480,
   day: {
     background: 0x252629,
-    dirColor: 0xffe1c4,
-    dirIntensity: 3.1,
-    hemiSky: 0xb7bdc5,
-    hemiGround: 0x8b7b68,
-    hemiIntensity: 2.1
+    dirColor: 0xffe9d4,
+    dirIntensity: 2.7,
+    hemiSky: 0xb4c7d0,
+    hemiGround: 0x586669,
+    hemiIntensity: 1.9
   },
   night: {
     background: 0x101113,
@@ -50,16 +50,17 @@ export const DAYNIGHT = {
     dirIntensity: 0.42,
     hemiSky: 0x35404a,
     hemiGround: 0x1a1513,
-    hemiIntensity: 0.30
+    hemiIntensity: 0.65
   },
   debugFastForward: 20,
   debugFastKey: 'KeyT'
 };
 
 export const MATCH = {
-  teamSize: 5,
-  duration: 20 * 60,
+  teamSize: balance.match.teamSize,
+  duration: balance.match.duration,
   sharedTeamXp: true,
+  mvpWeights:balance.match.mvpWeights,
   loadoutUnlockLevels: [1, 3, 6, 9, 12, 15]
 };
 
@@ -93,3 +94,6 @@ export const PICKUPS=balance.pickups;
 export const VISION=balance.vision;
 export const STRUCTURES=balance.structures;
 export const CAMPS=balance.camps;
+
+export const TRAINING=balance.training;
+export const TELEMETRY=balance.telemetry;

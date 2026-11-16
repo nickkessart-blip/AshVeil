@@ -1,13 +1,16 @@
-ASH VEIL 3.5.0 Portable
+ASH VEIL 3.6.0 — изменения
+Версия продолжает переносимую 3.5.0 и реализует первый цикл рекомендаций игрового и визуального обзоров.
 
-Eight heroes including reconstructed Striker, Bulwark and Flatline archetypes.
-Animated Quaternius models, hand-attached Kenney weapons, model-based portraits.
-Real swept projectiles, delayed cursor-targeted AoE, support healing and buffs.
-Two capturable drone camps, three reinforcements per capture, four health pickups.
-A* navigation, behavior-tree movement, drone tower bypass and tower retaliation.
-All 120 offered talent variants have real state effects and duplicate protection.
-Readable textured city, sidewalks, ruins, static geometry batching and lower ground mesh cost.
-Pause, saved graphics/audio options, original local music loop and synthesized combat audio.
-Preserves tier A-F equipment, 36 modules, three saved plans and local match history.
-308 Node assertions and 35 browser scenarios passed. Windows launcher not natively tested here.
-Sources and licenses are included. This is a fan offline reconstruction, not the original server.
+- Меню видно до загрузки движка и моделей; профиль и характеристики доступны во время подготовки, а старт включается после готовности.
+- Дальние дроны стреляют настоящими снарядами; башни учитывают укрытие.
+- Внутренняя башня защищена внешней. Прорыв одной полной линии снимает щит Нексуса. Сопровождение дронов повышает эффективность штурма.
+- Боты защищают базу, ходят на лагеря и конструкта, лечат союзников. Состав героя заменяет соответствующий слот, а не создаёт лишнюю роль.
+- Конструкт перенесён на отдельную площадку, отвечает выстрелом с предупреждением, корректно возвращается после уничтожения. Бафф длится 60 секунд и при смерти.
+- Темп роста и прочность строений пересмотрены. Ограничено число живых дронов; повторные поиски маршрута используют кэш, а проверки укрытий — пространственный индекс.
+- Добавлены шестишаговое обучение Striker, отложенный выбор улучшений, тревога базы и более полезный итог матча.
+- Лечение/щиты считаются по реальному эффекту; ничья сохраняется честно. Серебряная стойка работает против машин.
+- В профиле доступны копия и загрузка сохранения. Профиль остаётся локальным.
+- Герой виден за зданием. Три основные роли получили разное процедурное оснащение; обновлены восемь портретов, свет, контактные тени и ориентиры карты.
+- Лимит 30/60 кадров отделён от качества рендера; масштаб HUD регулируется. Вспышки и беговой клип уточнены, но индивидуальные модели/полный стрейф остаются в плане.
+
+Распакуйте весь архив и откройте START_GAME.bat. Для первого запуска выберите обучение. Игра не требует установки Node/npm. Проверки и их ограничения — docs/TEST_REPORT.md. Все изменения правил и будущие этапы отражены в DESIGN_DOC.md, GAME_BIBLE.md и DEVELOPMENT_PIPELINE.md.

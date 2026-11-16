@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ash Veil 3.4.0 // Sentinel Client</title>
+  <title>Ash Veil 3.6.0 // Sentinel Client</title>
   <link rel="icon" href="/assets/ui/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/style.css" />
 
@@ -41,7 +41,7 @@
   </div>
 
   <!-- Меню теперь прописано прямо здесь -->
-  <div id="main-menu" class="fullscreen-ui hidden">
+  <div id="main-menu" class="fullscreen-ui">
     <div class="mm-bg-fade"></div>
     
     <div class="mm-topbar">
@@ -55,10 +55,10 @@
       
       <div class="mm-tabs">
         <div class="mm-tab">ГРУППА</div>
-        <div class="mm-tab">МИССИИ</div>
-        <div class="mm-tab">МАГАЗИН</div>
+        <div class="mm-tab">ИНСТРУКТАЖ</div>
+        <div class="mm-tab">КАТАЛОГ</div>
         <div class="mm-tab active">АРСЕНАЛ</div>
-        <div class="mm-tab">МАСТЕРСКАЯ</div>
+        <div class="mm-tab">СНАРЯЖЕНИЕ</div>
         <div class="mm-tab">ЭКИПИРОВКИ</div>
         <div class="mm-tab">ПРОФИЛЬ</div>
       </div>
@@ -75,7 +75,7 @@
         <div class="mm-skills-list" id="mm-skills-list"></div>
       </div>
 
-      <div class="mm-center-void"></div>
+      <div class="mm-center-void"><div id="mm-loading" role="status">ПОДГОТОВКА ЛОКАЛЬНЫХ МОДЕЛЕЙ…</div></div>
 
       <div class="mm-panel mm-info-panel">
         <div class="mm-hero-header">
@@ -91,7 +91,8 @@
 
     <div class="mm-bottom-bar">
       <div class="mm-carousel" id="mm-carousel"></div>
-      <button class="mm-play-btn" id="mm-btn-play">В БОЙ</button>
+      <button id="mm-btn-training" disabled>ОБУЧЕНИЕ · STRIKER</button>
+      <button class="mm-play-btn" id="mm-btn-play" disabled>В БОЙ</button>
     </div>
   </div>
 
@@ -102,6 +103,6 @@
   </div>
 
   <div id="reload-hint" class="hidden">Герои обновлены — перезагрузка…</div>
-  <script type="module" src="/js/main.js?v=3.4.0"></script>
+  <script type="module" src="/js/main.js?v=3.6.0"></script>
 </body>
 </html>

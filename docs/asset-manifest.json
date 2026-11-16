@@ -1,5 +1,5 @@
 {
-  "version": "3.5.0",
+  "version": "3.6.0",
   "assets": [
     {
       "path": "game/assets/audio/ash-drift.ogg",
@@ -58,18 +58,18 @@
     },
     {
       "path": "game/assets/portraits/atlas.webp",
-      "bytes": 3986,
-      "sha256": "a9e9dd16c625108874c4f097991c73d40d7f27c1987fe1136e104926947e03e9"
+      "bytes": 3456,
+      "sha256": "11b249eb561cdc9a9ac7044d531445f1e55b628189921f28d6a0bc4808872c43"
     },
     {
       "path": "game/assets/portraits/bulwark.webp",
-      "bytes": 4104,
-      "sha256": "0a7ef9eeb5e09a3572cf6257383b6d9bcc57a0ecebaa44304e7f0dbb6c8092bd"
+      "bytes": 3460,
+      "sha256": "9937ecd7a2d7d0c21f98caa07fd1412f52b706ba7f3b7206e6bf61a80f62ae5f"
     },
     {
       "path": "game/assets/portraits/flatline.webp",
-      "bytes": 4146,
-      "sha256": "a0ed346a574102119111e14a5721065c81a576bbd7c09a6bbd3b2be0d322d849"
+      "bytes": 4006,
+      "sha256": "05572c8a2cd802aee8b12fe7a4c4f634e1504e2deb84486f117a400b736bf7dc"
     },
     {
       "path": "game/assets/portraits/kael.webp",
@@ -88,8 +88,8 @@
     },
     {
       "path": "game/assets/portraits/striker.webp",
-      "bytes": 4780,
-      "sha256": "a258023efd7f80a6c166809203a3205fb2ccdec48f75dd1377e7e932c5a8017c"
+      "bytes": 4278,
+      "sha256": "51d476a821b0577b2b79159f7cd65f4cabc74b9838103aba06f58815e417711b"
     },
     {
       "path": "game/assets/portraits/weaver.webp",

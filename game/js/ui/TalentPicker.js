@@ -20,6 +20,7 @@ export class TalentPicker {
     this.root.innerHTML =
       '<div class="tp-modal">' +
       '  <div class="tp-title" id="tp-title">Выбор таланта</div>' +
+      '  <button class="tp-defer">ПОЗЖЕ · МАТЧ ПРОДОЛЖАЕТСЯ</button>' +
       '  <div class="tp-cards" id="tp-cards"></div>' +
       '</div>';
     this.titleEl = this.root.querySelector('#tp-title');
@@ -34,6 +35,7 @@ export class TalentPicker {
       return;
     }
     this._onPick = onPick;
+    this.root.querySelector('.tp-defer').onclick=()=>{hero.deferChoices=true;this.hide();};
     this.titleEl.textContent = 'Уровень ' + level + ' — выбери талант';
     this.cardsEl.innerHTML = '';
 

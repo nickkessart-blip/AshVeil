@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Unit } from './Unit.js';
-import { MINIONS } from '../config.js';
+import {isAttackable,hasLineOfFire} from '../combat/Targeting.js';
+import { MINIONS, PROJECTILES } from '../config.js';
 
 export class Minion extends Unit {
   constructor(opts = {}) {
@@ -101,7 +102,7 @@ export class Minion extends Unit {
       return;
     }
 
-    this.target = this._findTarget(enemies || []);
+    this.target = this._findTarget(enemies || [],heightmap);
 
     if (this.target) {
       const dx = this.target.position.x - this.position.x;
@@ -109,7 +110,11 @@ export class Minion extends Unit {
       this.mesh.rotation.y = Math.atan2(dx, dz);
 
       if (this.attackCooldown <= 0) {
-        if (onHit) onHit(this.target, this.attackDamage, this);
+        if(this.minionType==='ranged'&&opts.projectiles){
+          const dx=this.target.position.x-this.position.x,dz=this.target.position.z-this.position.z;
+          const fired=opts.projectiles.shoot({source:this,direction:{x:dx,z:dz},range:this.attackRange+(this.target.radius||.4),speed:PROJECTILES.speed,radius:PROJECTILES.radius,hit:target=>onHit?.(target,this.attackDamage,this),color:this.faction==='red'?0xff9e5b:0xb9e6ff});
+          if(!fired)return;
+        }else onHit?.(this.target,this.attackDamage,this);
         this.attackCooldown = this.attackCooldownMax;
       }
     } else {
@@ -153,13 +158,13 @@ export class Minion extends Unit {
     }
   }
 
-  _findTarget(enemies) {
+  _findTarget(enemies,heightmap) {
     let best = null;
     let bestDist = Infinity;
     for (const e of enemies) {
       if (e === this) continue;
       if (!e || e.hp <= 0) continue;
-      if (e.faction === this.faction) continue;
+      if (!isAttackable(this,e)||!hasLineOfFire(heightmap,this,e)) continue;
       const dx = e.position.x - this.position.x;
       const dz = e.position.z - this.position.z;
       const d = Math.hypot(dx, dz);

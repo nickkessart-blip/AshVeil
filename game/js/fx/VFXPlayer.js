@@ -5,6 +5,7 @@ export class VFXPlayer {
   constructor(scene) {
     this.scene = scene;
     this.active = [];
+    this._boltPool=[];this._boltMaterials=new Map();this._boltGeometry=null;
     this._tmp = new THREE.Vector3();
   }
 
@@ -14,12 +15,14 @@ export class VFXPlayer {
   }
 
   bolt(state,color){
-    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.045,.075,.7,4),new THREE.MeshBasicMaterial({color}));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(state.dx,0,state.dz));this.scene.add(mesh);
-    const move=p=>mesh.position.set(p.x,p.y,p.z);move(state);return{move,dispose:()=>{this.scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}};
+    if(!this._boltGeometry)this._boltGeometry=new THREE.CylinderGeometry(.045,.075,.7,4);
+    if(!this._boltMaterials.has(color))this._boltMaterials.set(color,new THREE.MeshBasicMaterial({color}));
+    const mesh=this._boltPool.pop()||new THREE.Mesh(this._boltGeometry);mesh.material=this._boltMaterials.get(color);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(state.dx,0,state.dz));this.scene.add(mesh);
+    let disposed=false;const move=p=>mesh.position.set(p.x,p.y,p.z);move(state);return{move,dispose:()=>{if(disposed)return;disposed=true;this.scene.remove(mesh);this._boltPool.push(mesh);}};
   }
 
   zone(pos,radius,duration,color=0xe4874b){
-    const geometry=new THREE.RingGeometry(radius*.94,radius,40);geometry.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide}));mesh.position.set(pos.x,pos.y+.08,pos.z);this._spawn(mesh,duration,(m,t,p)=>{m.material.opacity=.35+Math.sin(p*Math.PI*8)*.18;});
+    const geometry=new THREE.RingGeometry(radius*.94,radius,40);geometry.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide}));mesh.position.set(pos.x,pos.y+.08,pos.z);this._spawn(mesh,duration,(m,t,p)=>{m.material.opacity=.65+Math.sin(p*Math.PI*2)*.08;});
   }
 
   flash(entity, color = 0xffffff) {

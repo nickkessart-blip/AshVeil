@@ -1,10 +1,10 @@
 {
   "name": "ash-veil-portable",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/equipment.mjs && node tests/simulation.mjs",
+    "test": "node tests/equipment.mjs && node tests/simulation.mjs && node tests/navigation-cache.mjs && node tests/obstacle-index.mjs",
     "sync": "node tools/sync-data.mjs"
   }
 }

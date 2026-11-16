@@ -23,7 +23,7 @@ foreach ($candidate in 5173..5193) {
 if (-not $listener) { Write-Host "[Ash Veil] Не удалось открыть локальный порт." -ForegroundColor Red; Read-Host "Enter"; exit 1 }
 $url = "http://127.0.0.1:$port/"
 Write-Host ""
-Write-Host "ASH VEIL v3.5.0 PORTABLE" -ForegroundColor Cyan
+Write-Host "ASH VEIL v3.6.0 PORTABLE" -ForegroundColor Cyan
 Write-Host "Игра: $url"
 Write-Host "Это окно является локальным сервером игры." -ForegroundColor DarkGray
 Write-Host "Закрой окно, чтобы остановить игру." -ForegroundColor DarkGray

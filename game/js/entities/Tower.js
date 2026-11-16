@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Unit } from './Unit.js';
+import {isAttackable,hasLineOfFire} from '../combat/Targeting.js';
 import {STRUCTURES} from '../config.js';
 
 export class Tower extends Unit {
@@ -101,13 +102,13 @@ export class Tower extends Unit {
     return 2;
   }
 
-  _findTarget(enemies) {
+  _findTarget(enemies,heightmap) {
     let best = null;
     let bestPrio = Infinity;
     let bestDist = Infinity;
     for (const e of enemies) {
       if (!e || e === this || e.hp <= 0 || e.isDead) continue;
-      if (e.faction === this.faction || e.faction === 'neutral') continue;
+      if (!isAttackable(this,e)||e.faction==='neutral'||!hasLineOfFire(heightmap,this,e)) continue;
       const dx = e.position.x - this.position.x;
       const dz = e.position.z - this.position.z;
       const d = Math.hypot(dx, dz);
@@ -135,7 +136,7 @@ export class Tower extends Unit {
       return;
     }
 
-    this.target = this._findTarget(enemies || []);
+    this.target = this._findTarget(enemies || [],heightmap);
     if (!this.target) return;
     const dx = this.target.position.x - this.position.x;
     const dz = this.target.position.z - this.position.z;

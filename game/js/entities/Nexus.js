@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Unit } from './Unit.js';
+import {STRUCTURES} from '../config.js';
 
 export class Nexus extends Unit {
   constructor(opts = {}) {
@@ -7,7 +8,7 @@ export class Nexus extends Unit {
       x: opts.x, z: opts.z,
       radius: 1.9, height: 4.2,
       speed: 0,
-      maxHp: opts.maxHp ?? 5000,
+      maxHp: opts.maxHp ?? STRUCTURES.nexusHp,
       color: 0x222427,
       creatureType: 'structure',
       faction: opts.faction ?? 'neutral'

@@ -14,6 +14,7 @@ export class Map {
     this.decor = new THREE.Group();
     this.decor.name = 'empire-city-arena';
     this.scene.add(this.decor);
+    this.cutaway={screen:{value:new THREE.Vector2(-10000,-10000)},radius:{value:0},distance:{value:0}};
     this._build();
   }
 
@@ -24,12 +25,12 @@ export class Map {
     const pos = geo.attributes.position;
     const colors = [];
 
-    const road = new THREE.Color(0x6c7070);
-    const roadDark = new THREE.Color(0x5b5e5e);
+    const road = new THREE.Color(0x626e75);
+    const roadDark = new THREE.Color(0x505f68);
     const shoulder = new THREE.Color(0x8b8c85);
     const concrete = new THREE.Color(0x707571);
     const rubble = new THREE.Color(0x4d4d48);
-    const base = new THREE.Color(0x646866);
+    const base = new THREE.Color(0x657276);
 
     const blueBase = { x: MAP_W * 0.20, z: MAP_H * 0.50 };
     const redBase = { x: MAP_W * 0.80, z: MAP_H * 0.50 };
@@ -96,6 +97,7 @@ export class Map {
     this._buildStreetProps();
     this._buildBarricades();
     this._buildCurbs();
+    this._buildDistricts();
     this._batchDecor();
   }
 
@@ -280,11 +282,41 @@ export class Map {
     }
   }
 
+  _enableCutaway(material){
+    if(material.transparent)return;
+    const cut=this.cutaway;
+    material.onBeforeCompile=shader=>{
+      shader.uniforms.cutScreen=cut.screen;shader.uniforms.cutRadius=cut.radius;shader.uniforms.cutDistance=cut.distance;
+      shader.vertexShader='varying vec3 vCutWorld;\n'+shader.vertexShader;
+      shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vCutWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
+      shader.fragmentShader='uniform vec2 cutScreen;uniform float cutRadius;uniform float cutDistance;varying vec3 vCutWorld;\n'+shader.fragmentShader;
+      shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(length(gl_FragCoord.xy-cutScreen)<cutRadius && length(vCutWorld-cameraPosition)<cutDistance-.35)discard;');
+    };
+    material.customProgramCacheKey=()=> 'ash-city-cutaway-v1';
+  }
+
+  updateFocus(hero,camera,renderer){
+    if(hero.isDead){this.cutaway.radius.value=0;return;}
+    const focus=this._focus||(this._focus=new THREE.Vector3());focus.copy(hero.position);focus.y+=1;
+    this.cutaway.distance.value=focus.distanceTo(camera.position);focus.project(camera);
+    this.cutaway.screen.value.set((focus.x*.5+.5)*renderer.domElement.width,(focus.y*.5+.5)*renderer.domElement.height);
+    this.cutaway.radius.value=48*renderer.getPixelRatio();
+  }
+
+  _buildDistricts(){
+    const patch=(x,z,w,d,color)=>{const mat=new THREE.MeshLambertMaterial({color,transparent:true,opacity:.68,depthWrite:false});const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat);mesh.rotation.x=-Math.PI/2;mesh.position.set(x,this.heightmap.getHeightAt(x,z)+.025,z);this.decor.add(mesh);};
+    const label=(x,z,text,color)=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#15232b';ctx.fillRect(0,0,512,128);ctx.strokeStyle=color;ctx.lineWidth=8;ctx.strokeRect(5,5,502,118);ctx.fillStyle=color;ctx.font='bold 54px Arial';ctx.textAlign='center';ctx.fillText(text,256,83);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),new THREE.MeshBasicMaterial({map:texture}));mesh.rotation.x=-Math.PI/2;mesh.position.set(x,this.heightmap.getHeightAt(x,z)+.045,z);this.decor.add(mesh);};
+    patch(80,137,16,6,0x647a81);label(80,137,'EVAC / 01','#b9d5dc');
+    patch(80,105,10,7,0x5f7563);label(80,110,'RELAY / 02','#b8d6b1');
+    patch(80,16,9,10,0x555f70);label(80,23,'SIEGE / 03','#dfb57d');
+    for(const x of[77,83])for(const z of[12,20]){const ring=new THREE.Mesh(new THREE.RingGeometry(.18,.3,12),new THREE.MeshBasicMaterial({color:0xe7b77b}));ring.rotation.x=-Math.PI/2;ring.position.set(x,this.heightmap.getHeightAt(x,z)+.05,z);this.decor.add(ring);}
+  }
+
   _batchDecor(){
     this.decor.updateMatrixWorld(true);const groups=new globalThis.Map(),original=[];
-    this.decor.traverse(mesh=>{if(!mesh.isMesh||Array.isArray(mesh.material))return;const m=mesh.material,key=[m.type,m.color?.getHex(),m.opacity,m.transparent,m.side,m.depthWrite].join(':');if(!groups.has(key))groups.set(key,{material:m,geometries:[]});const geometry=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);groups.get(key).geometries.push(geometry);original.push(mesh);});
+    this.decor.traverse(mesh=>{if(!mesh.isMesh||Array.isArray(mesh.material))return;const m=mesh.material,key=[m.type,m.color?.getHex(),m.opacity,m.transparent,m.side,m.depthWrite,m.map?.uuid].join(':');if(!groups.has(key))groups.set(key,{material:m,geometries:[]});const geometry=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);groups.get(key).geometries.push(geometry);original.push(mesh);});
     const batch=new THREE.Group();batch.name='city-static-batches';
-    for(const {material,geometries}of groups.values()){const geometry=mergeGeometries(geometries,false);for(const source of geometries)source.dispose();if(!geometry)throw new Error('City geometry could not be batched');geometry.computeBoundingSphere();const mesh=new THREE.Mesh(geometry,material);mesh.receiveShadow=true;batch.add(mesh);}
+    for(const {material,geometries}of groups.values()){const geometry=mergeGeometries(geometries,false);for(const source of geometries)source.dispose();if(!geometry)throw new Error('City geometry could not be batched');geometry.computeBoundingSphere();const mesh=new THREE.Mesh(geometry,material);mesh.receiveShadow=true;this._enableCutaway(material);batch.add(mesh);}
     const kept=new Set([...groups.values()].map(g=>g.material));for(const mesh of original){mesh.geometry.dispose();if(!kept.has(mesh.material))mesh.material.dispose();}
     this.decor.clear();this.decor.add(batch);this.batchCount=batch.children.length;
   }
@@ -294,7 +326,7 @@ export class Map {
       const g = new THREE.Group();
       g.position.set(x, this._groundY(x, z), z);
       g.rotation.y = rot;
-      const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.9, 0.55), new THREE.MeshLambertMaterial({ color: 0x646866 }));
+      const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.9, 0.55), new THREE.MeshLambertMaterial({ color: 0x657276 }));
       body.position.y = 0.48;
       body.castShadow = true;
       g.add(body);

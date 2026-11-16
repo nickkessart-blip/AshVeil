@@ -15,11 +15,11 @@ export class DroneCamps {
   update(dt){for(const camp of this.camps){
     if(camp.timer>0){camp.timer=Math.max(0,camp.timer-dt);if(!camp.timer)this._spawnGuards(camp);continue;}
     if(!camp.guards.length||!camp.guards.every(g=>g.hp<=0))continue;
-    const final=camp.guards.reduce((best,g)=>(g.lastDamageTime||0)>(best.lastDamageTime||0)?g:best,camp.guards[0]);const faction=final.lastAttacker?.faction;
+    const final=camp.guards.reduce((best,g)=>(g.lastDamageOrder??g.lastDamageTime??0)>(best.lastDamageOrder??best.lastDamageTime??0)?g:best,camp.guards[0]);const faction=final.lastAttacker?.faction;
     camp.timer=CAMPS.respawn;if(!['blue','red'].includes(faction))continue;camp.owner=faction;camp.marker.material.color.setHex(faction==='blue'?0x69b9da:0xe48c56);
     const laneZ=camp.z>80?128:32,endX=faction==='blue'?128:32;
     for(let i=0;i<CAMPS.rewardCount;i++){const waypoints=[[camp.x,camp.z],[camp.x,laneZ],[endX,laneZ],[endX,80]];const drone=new Minion({x:camp.x+(i-1)*1.4,z:camp.z+2,faction,type:'ranged',lane:camp.z>80?'top':'bot',waypoints});drone.hp=drone.maxHp=CAMPS.rewardHp;drone.attackDamage=CAMPS.rewardDamage;drone.mesh.scale.setScalar(1.2);drone.isReinforcement=true;this.spawn(drone);}
-    this.onCapture(faction,camp);this.vfx.ring({x:camp.x,y:camp.marker.position.y,z:camp.z},3,faction==='blue'?0x69b9da:0xe48c56);
+    this.onCapture(faction,camp,final.lastAttacker);this.vfx.ring({x:camp.x,y:camp.marker.position.y,z:camp.z},3,faction==='blue'?0x69b9da:0xe48c56);
   }}
   snapshot(){return this.camps.map(c=>({x:c.x,z:c.z,owner:c.owner,respawn:Math.ceil(c.timer),guards:c.guards.filter(g=>g.hp>0).length}));}
 }

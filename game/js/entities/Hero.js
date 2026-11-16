@@ -24,6 +24,8 @@ export class Hero extends Unit {
     this.audio = opts.audio || null;
     this.data = JSON.parse(JSON.stringify(data));
     this.isHero = true;
+    this.casts={};
+    this.metrics={heroDamage:0,structureDamage:0,neutralDamage:0,healing:0,shielding:0,defenseDamage:0,captures:0};
     this.id = data.id;
     this.name = data.name;
     this.role = data.role;
@@ -313,6 +315,7 @@ export class Hero extends Unit {
   }
 
   update(dt, input, heightmap, cameraRig, opts = {}) {
+    this.towerBuffTimer=Math.max(0,(this.towerBuffTimer||0)-dt);
     if (this.isDead) {
       this.respawnTimer -= dt;
       this.visual?.update(dt);if(this.respawnTimer<4.8)this.mesh.visible=false;
@@ -353,7 +356,7 @@ export class Hero extends Unit {
     this.speed = (this.stats.moveSpeed || 6) * speedMult * (this.combatBuff?.speedMult??1);
 
     if (this.dashCooldown > 0) this.dashCooldown = Math.max(0, this.dashCooldown - dt);
-    if (this.towerBuffTimer > 0) this.towerBuffTimer -= dt;
+
 
     if (this.isDashing) {
       this.dashTime -= dt;
@@ -417,6 +420,7 @@ export class Hero extends Unit {
     const cast = executor.execute(ab, this, aimDir);
     if (!cast) return false;
     this.mana -= mana;
+    this.casts[slot]=(this.casts[slot]||0)+1;
     this.visual?.cast(slot,ab);
     const fallbackCooldown = slot === 'lmb'
       ? 1 / Math.max(0.1, (this.stats.attackSpeed || 1)*(this.combatBuff?.attackSpeedMult??1))

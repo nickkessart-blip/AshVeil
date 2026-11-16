@@ -11,6 +11,7 @@ export class Engine {
       powerPreference: 'high-performance'
     });
     this.quality=this._savedQuality();
+    try{this.frameLimit=Number(localStorage.getItem('ashveil_frame_limit_v1'))===60?60:30;}catch{this.frameLimit=30;}
     this.renderer.setPixelRatio(this.quality==='low'?.75:this.quality==='high'?1.25:1);
     this.renderer.setSize(window.innerWidth, window.innerHeight, false);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -42,6 +43,8 @@ export class Engine {
 
   _savedQuality(){try{const q=localStorage.getItem('ashveil_quality_v1');return ['low','medium','high'].includes(q)?q:'low';}catch{return 'low';}}
 
+  setFrameLimit(value){if(![30,60].includes(value))return;this.frameLimit=value;try{localStorage.setItem('ashveil_frame_limit_v1',String(value));}catch{}}
+
   setQuality(quality){if(!['low','medium','high'].includes(quality))return;this.quality=quality;this.renderer.setPixelRatio(quality==='low'?.75:quality==='high'?1.25:1);this.resize();try{localStorage.setItem('ashveil_quality_v1',quality);}catch{}}
 
   _setupLights() {
@@ -69,7 +72,7 @@ export class Engine {
 
     const loop = () => {
       if (!this._running) return;
-      const now=performance.now(),interval=1000/(this.quality==='low'?30:60);
+      const now=performance.now(),interval=1000/this.frameLimit;
       if(document.hidden||now-this._lastFrame<interval-1){this._raf=requestAnimationFrame(loop);return;}
       this._lastFrame=now;
       const dt = Math.min(this.clock.getDelta(), 0.05);

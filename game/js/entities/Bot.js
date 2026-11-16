@@ -3,6 +3,7 @@ import {Hero} from './Hero.js';
 import {MAP_W,MAP_H,AI} from '../config.js';
 import {createBotTree} from '../ai/BotBrain.js';
 import {Navigator} from '../ai/Navigator.js';
+import {isAttackable,hasLineOfFire} from '../combat/Targeting.js';
 export class Bot extends Hero {
   constructor(data,opts={}){
     super(data,opts);this.isBot=true;this.brain=createBotTree();this.faction=opts.faction||'red';this.lane=opts.lane||'mid';this.thinkTimer=0;this.target=null;this._path=[];this._pathTimer=0;this._goal=null;this.retreating=false;this.waypoints=this._buildWaypoints();this.wpIndex=1;
@@ -25,8 +26,9 @@ export class Bot extends Hero {
     this.speed=this.stats.moveSpeed*Math.max(.3,1-slow)*(this.combatBuff?.speedMult??1);
     this.thinkTimer-=dt;
     if(this.thinkTimer<=0){this.thinkTimer=AI.thinkInterval;
-      const enemies=allUnits.filter(u=>u!==this&&u.hp>0&&!u.isDead&&u.faction!==this.faction&&u.faction!=='neutral'&&u.position.distanceTo(this.position)<=AI.sightRange);
-      enemies.sort((a,b)=>{const score=u=>u.position.distanceTo(this.position)+(u.isHero?-2:u.isTower?3:0);return score(a)-score(b);});this.target=enemies[0]||null;
+      const focus=this.assignment?.target;
+      const enemies=allUnits.filter(u=>isAttackable(this,u)&&(u.faction!=='neutral'||u===focus)&&u.position.distanceTo(this.position)<=AI.sightRange);
+      enemies.sort((a,b)=>{const score=u=>u.position.distanceTo(this.position)+(u.isHero?-2:u.isTower?3:0);return score(a)-score(b);});this.target=(enemies.includes(focus)&&['defend','camp','boss'].includes(this.assignment?.kind)?focus:enemies[0])||null;
       if(this.hp/this.maxHp<AI.retreatHealth)this.retreating=true;else if(this.hp/this.maxHp>AI.recoverHealth)this.retreating=false;
       if(!stunned){
         if(this.role==='support'){
@@ -39,14 +41,16 @@ export class Bot extends Hero {
         }
       }
     }
-    if(this.target&&(this.target.hp<=0||this.target.isDead))this.target=null;
+    if(this.target&&!isAttackable(this,this.target))this.target=null;
+    const hazard=allUnits.find(u=>u.isBoss&&u.hp>0&&u.pending&&Math.hypot(this.position.x-u.pending.x,this.position.z-u.pending.z)<u.pending.radius+this.radius);
+    if(hazard&&!stunned){const dx=this.position.x-hazard.pending.x,dz=this.position.z-hazard.pending.z,len=Math.hypot(dx,dz)||1;this._moveTo({x:this.position.x+(dx||1)/len*4,z:this.position.z+dz/len*4},dt,allUnits,heightmap);super.update(dt,{isDown:()=>false},heightmap,cameraRig,{allUnits,slowed:slow,stunned});return;}
     this.brain.tick({bot:this,stunned,
       retreat:()=>{this._moveTo(this.basePos,dt,allUnits,heightmap);if(this.position.distanceTo(this.basePos)<5)this.hp=Math.min(this.maxHp,this.hp+this.maxHp*.1*dt);},
       engage:()=>{const distance=this.target.position.distanceTo(this.position);this._facing.copy(this.target.position).sub(this.position).setY(0).normalize();this.aimPoint=this.target.position.clone();
-        if(distance<=this.stats.attackRange+.25)this.tryCastAbility('lmb',this._facing,executor);else this._moveTo(this.target.position,dt,allUnits,heightmap);
+        if(distance<=this.stats.attackRange+(this.target.radius||.4)&&hasLineOfFire(heightmap,this,this.target))this.tryCastAbility('lmb',this._facing,executor);else this._moveTo(this.target.position,dt,allUnits,heightmap);
         if(distance<this.stats.attackRange*.45&&this.stats.attackRange>3)this._moveTo(this.position.clone().addScaledVector(this._facing,-2),dt,allUnits,heightmap);
       },
-      advance:()=>{if(this.wpIndex>=this.waypoints.length)return;const[x,z]=this.waypoints[this.wpIndex];if(Math.hypot(x-this.position.x,z-this.position.z)<1.8)this.wpIndex++;else this._moveTo({x,z},dt,allUnits,heightmap);}
+      advance:()=>{if(this.assignment?.goal){this._moveTo(this.assignment.goal,dt,allUnits,heightmap);return;}if(this.wpIndex>=this.waypoints.length)return;const[x,z]=this.waypoints[this.wpIndex];if(Math.hypot(x-this.position.x,z-this.position.z)<1.8)this.wpIndex++;else this._moveTo({x,z},dt,allUnits,heightmap);}
     });
     super.update(dt,{isDown:()=>false},heightmap,cameraRig,{allUnits,slowed:slow,stunned});
   }

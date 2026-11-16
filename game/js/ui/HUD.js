@@ -1,5 +1,5 @@
 import {abilityIcon} from './Icons.js';
-import { MAP_W, MAP_H, MATCH } from '../config.js';
+import { MAP_W, MAP_H, MATCH, STRUCTURES } from '../config.js';
 import { Loadout } from '../systems/Loadout.js';
 
 export class HUD {
@@ -17,6 +17,7 @@ export class HUD {
 
   _build() {
     this.root.innerHTML = `
+      <div id="hud-base-alert" class="hidden" role="status"></div><button id="hud-choices" class="hidden">ВЫБРАТЬ УЛУЧШЕНИЕ</button><div id="hud-core-rule"></div>
       <div id="hud-top">
         <div class="sow-top-wing blue">
           <div class="hud-roster" id="hud-blue-roster"></div>
@@ -176,16 +177,14 @@ export class HUD {
     if(redraw){this._uiClock=0;this._uiDrawn=true;this._renderRoster('blue', state.blueTeam || this._teamMembers.blue);this._renderRoster('red', state.redTeam || this._teamMembers.red);}
 
     const bossEl = this.root.querySelector('#hud-boss');
-    if (bossSpawned) {
-      bossEl.textContent = hero.towerBuffTimer > 0 ? `SIEGE BOOST ${Math.ceil(hero.towerBuffTimer)}s` : 'NEUTRAL CORE ACTIVE';
-      bossEl.classList.toggle('active', hero.towerBuffTimer > 0);
-    } else {
-      const left = Math.max(0, bossTimer);
-      const bMins = Math.floor(left / 60);
-      const bSecs = Math.floor(left % 60);
-      bossEl.textContent = `NEUTRAL CORE ${String(bMins).padStart(2, '0')}:${String(bSecs).padStart(2, '0')}`;
-      bossEl.classList.remove('active');
-    }
+    const objective=state.objective||{status:bossSpawned?'active':'waiting',remaining:bossTimer};
+    const left=Math.max(0,objective.remaining),clock=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.floor(left%60)).padStart(2,'0');
+    bossEl.textContent=hero.towerBuffTimer>0?`ОСАДНОЕ УСИЛЕНИЕ ${Math.ceil(hero.towerBuffTimer)}с`:objective.status==='active'?'КОНСТРУКТ ДОСТУПЕН':objective.status==='cooldown'?`КОНСТРУКТ: ПОВТОР ${clock}`:`КОНСТРУКТ ${clock}`;
+    bossEl.title='Уничтожьте конструкта: +15% урона строениям на 60 секунд, включая время смерти.';
+    bossEl.classList.toggle('active',hero.towerBuffTimer>0);
+    const alert=this.root.querySelector('#hud-base-alert');alert.classList.toggle('hidden',!state.baseDanger);alert.textContent='НЕКСУС В ОПАСНОСТИ · ВЕРНИТЕСЬ НА ЗАЩИТУ';
+    const core=this.root.querySelector('#hud-core-rule');core.textContent=state.coreProtected?'ПРОРВИТЕ ОДНУ ЛИНИЮ · СОПРОВОЖДАЙТЕ ДРОНОВ':'НЕКСУС ОТКРЫТ · СОПРОВОЖДАЙТЕ ДРОНОВ';core.title=`Герои наносят строениям только ${Math.round(STRUCTURES.heroDamageWithoutWave*100)}% урона без союзных дронов поблизости.`;
+    const choices=this.root.querySelector('#hud-choices');choices.classList.toggle('hidden',!state.choicesPending||!hero.deferChoices);choices.onclick=state.onChoicesClick;
 
     this._updateCooldown('lmb', hero.cooldowns.lmb, this._maxCooldown(hero, 'lmb'), hero.mana, hero.data.abilities.lmb?.params?.manaCost || 0, hero.level);
     this._updateCooldown('rmb', hero.cooldowns.rmb, this._maxCooldown(hero, 'rmb'), hero.mana, hero.data.abilities.rmb?.params?.manaCost || 0, hero.level);
@@ -296,6 +295,9 @@ export class HUD {
 
     for(const p of state.pickups||[]){if(!p.ready)continue;const x=p.x/MAP_W*w,y=(1-p.z/MAP_H)*h;ctx.strokeStyle='#9acda9';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+3,y);ctx.moveTo(x,y-3);ctx.lineTo(x,y+3);ctx.stroke();}
     for(const c of state.camps||[]){const x=c.x/MAP_W*w,y=(1-c.z/MAP_H)*h;ctx.strokeStyle=c.owner==='blue'?'#6ac3df':c.owner==='red'?'#df956c':'#d4b57f';ctx.lineWidth=1.5;ctx.strokeRect(x-3,y-3,6,6);}
+    if(state.objective?.status==='active'){const[x,z]=state.objective.position;ctx.strokeStyle='#f3bb55';ctx.lineWidth=2;ctx.strokeRect(x/MAP_W*w-4,(1-z/MAP_H)*h-4,8,8);}
+    if(state.baseDanger){ctx.strokeStyle='#ffce9e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(w*.2,h*.5,10,0,Math.PI*2);ctx.stroke();}
+    if(state.trainingTarget){const p=state.trainingTarget,x=p.x/MAP_W*w,y=(1-p.z/MAP_H)*h;ctx.strokeStyle='#ffe19a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x+7,y);ctx.lineTo(x,y+7);ctx.lineTo(x-7,y);ctx.closePath();ctx.stroke();}
     // Base markers.
     for (const [x, color] of [[.20,'#22b8ef'],[.80,'#e64d31']]) {
       ctx.strokeStyle = color;

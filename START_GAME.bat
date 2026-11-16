@@ -2,7 +2,7 @@
 setlocal
 chcp 65001 >nul 2>nul
 cd /d "%~dp0"
-title Ash Veil v3.5.0 Portable
+title Ash Veil v3.6.0 Portable
 if not exist "game\index.html" (
  echo [ERROR] Extract the entire ZIP before launching.
  pause

@@ -21,3 +21,6 @@
 - [Женские модели в Blender Pre-vis Pipeline](https://github.com/nishit47/Blender-Pre-vis-Pipeline---Screenplay-to-Animatic/tree/main/assets/Ultimate%20Modular%20Women%20Pack-glb), файлы Soldier.glb и Sci Fi Character.glb. Код самого проекта не копировался.
 
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). В отдельной карточке Soldier на Poly Pizza указана атрибуция; здесь авторство Quaternius и ссылки на его набор сохранены дополнительно к официальной отметке CC0. SHA-256 поставляемых моделей и звука — в docs/asset-manifest.json.
+
+## Изменения 3.6.0
+Процедурное оснащение трёх ролей, площадки/разметка EVAC/RELAY/SIEGE, вырез заслоняющей геометрии, свет и мягкая текстура контактной тени созданы для проекта кодом. Базовые GLB и их лицензии сохранены; новые портреты заново отрисованы из этих моделей и оснащения. В проект не добавлялись чужие коммерческие модели и скриншоты референсов.

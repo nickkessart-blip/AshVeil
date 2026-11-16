@@ -1,4 +1,9 @@
 import * as THREE from 'three';
+import {TrainingDirector} from './systems/TrainingDirector.js';
+import {TeamDirector} from './ai/TeamDirector.js';
+import {MatchTelemetry} from './systems/MatchTelemetry.js';
+import {coreProtected,resolveTimeout} from './systems/MatchRules.js';
+import {setCombatSeed} from './core/CombatRandom.js';
 import {ModelLibrary} from './loaders/ModelLibrary.js';
 import {PauseMenu} from './ui/PauseMenu.js';
 import {DroneCamps} from './systems/DroneCamps.js';
@@ -30,7 +35,7 @@ import { ClientProfile } from './systems/ClientProfile.js';
 import { MinionSpawner } from './systems/MinionSpawner.js';
 import { MainMenu } from './ui/MainMenu.js';
 import { HUD } from './ui/HUD.js';
-import { MAP_W, MAP_H, BUILD_VERSION, DAYNIGHT, PROGRESSION, MINIONS, GAMEPLAY, BOSS, WORLD, MATCH, CONTROLS, VISION, CAMPS } from './config.js';
+import { MAP_W, MAP_H, BUILD_VERSION, DAYNIGHT, PROGRESSION, MINIONS, GAMEPLAY, BOSS, WORLD, MATCH, CONTROLS, VISION, CAMPS, STRUCTURES, AI, TELEMETRY } from './config.js';
 
 const FREE_FLY_SPEED = 40;
 const OUTLINE_ENEMY = 0xff3030;
@@ -48,9 +53,12 @@ function xpForKill(unit) {
 }
 
 async function main() {
+  try{const scale=localStorage.getItem('ashveil_hud_scale_v1');if(['.9','1','1.1'].includes(scale))document.documentElement.style.setProperty('--hud-scale',scale);}catch{}
   console.log(`ASH VEIL v${BUILD_VERSION}`);
   const canvas = document.getElementById('game-canvas');
   const engine = new Engine(canvas);
+  const seed=setCombatSeed(new URLSearchParams(location.search).get('seed')??Date.now());
+  const telemetry=new MatchTelemetry(seed,TELEMETRY.maxEvents);
   const audio = new AudioEngine();
   audio.init();
 
@@ -160,14 +168,18 @@ async function main() {
 
   // Загрузка героев
   const allHeroes = await HeroLoader.loadAll();
-  await ModelLibrary.preload();
-  console.log('[Main] allHeroes loaded:', allHeroes.length);
-
   const mainMenu = new MainMenu(audio);
-  const selectedHeroId = await mainMenu.show(allHeroes, (heroData) => {
+  const menuSelection = mainMenu.show(allHeroes, (heroData) => {
     setPreviewHero(heroData);
   });
+  mainMenu.setLoading(true);
+  await ModelLibrary.preload();
+  setPreviewHero(allHeroes[mainMenu.selectedIndex]);
+  mainMenu.setLoading(false);
+  console.log('[Main] allHeroes loaded:', allHeroes.length);
+  const selectedHeroId = await menuSelection;
 
+  const trainingMode=!!mainMenu.training;
   // Показываем прицел после старта
   if (crosshair) crosshair.style.display = 'block';
 
@@ -212,22 +224,14 @@ async function main() {
   const pickHero = (index) => roster[index % roster.length] || heroData;
   const enemyX = MAP_W * 0.80;
 
-  // Shards-like 5v5: player + four allied bots versus five enemy bots.
-  // Player occupies mid by default; side lanes receive two Sentinels each.
-  const botSpawns = [
-    { x: spawnX + 5, z: spawnZ + 7, faction: 'blue', lane: 'top', data: pickHero(1) },
-    { x: spawnX + 8, z: spawnZ + 10, faction: 'blue', lane: 'top', data: pickHero(2) },
-    { x: spawnX + 5, z: spawnZ - 7, faction: 'blue', lane: 'bot', data: pickHero(3) },
-    { x: spawnX + 8, z: spawnZ - 10, faction: 'blue', lane: 'bot', data: pickHero(4) },
+  const lanes=['mid','top','top','bot','bot'];
+  const replacement=Math.max(0,roster.findIndex(h=>h.id===hero.id));
+  const roleSlot=roster.some(h=>h.id===hero.id)?replacement:({tank:1,support:2,ranger:0,woodsman:3,assassin:4,fighter:3}[hero.role]??0);
+  hero.lane=lanes[roleSlot];
+  const spec=(faction,index)=>{const lane=lanes[index],sign=faction==='blue'?1:-1;return{x:(faction==='blue'?spawnX:enemyX)+sign*(5+index%2*3),z:spawnZ+(lane==='top'?7+index%2*3:lane==='bot'?-7-index%2*3:0),faction,lane,data:pickHero(index)};};
+  const botSpawns=[...roster.flatMap((_,i)=>i===roleSlot?[]:[spec('blue',i)]),...roster.map((_,i)=>spec('red',i))];
 
-    { x: enemyX - 5, z: spawnZ + 7, faction: 'red', lane: 'top', data: pickHero(2) },
-    { x: enemyX - 8, z: spawnZ + 10, faction: 'red', lane: 'top', data: pickHero(3) },
-    { x: enemyX - 7, z: spawnZ, faction: 'red', lane: 'mid', data: pickHero(4) },
-    { x: enemyX - 5, z: spawnZ - 7, faction: 'red', lane: 'bot', data: pickHero(0) },
-    { x: enemyX - 8, z: spawnZ - 10, faction: 'red', lane: 'bot', data: pickHero(1) }
-  ];
-
-  for (const s of botSpawns) {
+  for (const s of trainingMode?[]:botSpawns) {
     const b = new Bot(s.data, { x: s.x, z: s.z, faction: s.faction, lane: s.lane, audio });
     engine.scene.add(b.mesh);
     engine.scene.add(b.shadow.mesh);
@@ -252,14 +256,18 @@ async function main() {
     ['red', 108, spawnZ], ['red', 90, spawnZ],
     ['red', enemyX - 2, 48], ['red', 104, 32]
   ];
-  const towers = towerSpecs.map(([faction, x, z]) => {
+  const towers = towerSpecs.map(([faction, x, z],index) => {
     const t = new Tower({ x, z, faction });
+    t.lane=['top','mid','bot'][Math.floor((index%6)/2)];t.stage=index%2?'outer':'inner';
     engine.scene.add(t.mesh);
     engine.scene.add(t.shadow.mesh);
     return t;
   });
 
+  for(const t of towers)t.isProtected=()=>t.stage==='inner'&&towers.some(o=>o.faction===t.faction&&o.lane===t.lane&&o.stage==='outer'&&o.hp>0);
+  nexusBlue.isProtected=()=>coreProtected('blue',towers);nexusRed.isProtected=()=>coreProtected('red',towers);
   const allUnits = [hero, ...bots, nexusBlue, nexusRed, ...towers];
+  for(const structure of [nexusBlue,nexusRed,...towers])structure.hasHostileWave=()=>allUnits.some(u=>u.isMinion&&u.faction!=='neutral'&&u.faction!==structure.faction&&u.hp>0&&u.position.distanceTo(structure.position)<=STRUCTURES.waveSupportRadius);
   const unitRegistry = [
     { unit: hero, faction: 'blue' },
     ...bots.map(b => ({ unit: b, faction: b.faction })),
@@ -324,18 +332,24 @@ async function main() {
   };
   const teamScore = (faction) => teamUnits(faction).reduce((sum, u) => sum + (u.kills || 0), 0);
   const grantTeamXp = (faction, amount) => {
-    if (!amount || amount <= 0) return;
-    for (const member of teamUnits(faction)) member.addXp(amount);
+    if (trainingMode||!amount || amount <= 0) return;
+    const before=teamLevel(faction);for (const member of teamUnits(faction)) member.addXp(amount);
+    if(teamLevel(faction)!==before)telemetry.record('team-level',{faction,level:teamLevel(faction)});
   };
 
-  const registerDrone=m=>{minions.push(m);allUnits.push(m);unitRegistry.push({unit:m,faction:m.faction});if(!m.mesh.parent){engine.scene.add(m.mesh);engine.scene.add(m.shadow.mesh);}worldUI.ensureHPBar(m);};
-  const camps=new DroneCamps({scene:engine.scene,heightmap,spawn:registerDrone,vfx,onCapture:faction=>grantTeamXp(faction,CAMPS.xp)});
+  const registerDrone=m=>{if(m.faction!=='neutral'&&m.lane){const lane=minions.filter(u=>u.hp>0&&u.faction===m.faction&&u.lane===m.lane);if(lane.length>=MINIONS.activePerLane){if(!m.isReinforcement){engine.scene.remove(m.mesh,m.shadow.mesh);m.dispose();return;}const old=lane.find(u=>!u.isReinforcement)||lane[0];old.retired=true;old.hp=0;}}minions.push(m);allUnits.push(m);unitRegistry.push({unit:m,faction:m.faction});if(!m.mesh.parent){engine.scene.add(m.mesh);engine.scene.add(m.shadow.mesh);}worldUI.ensureHPBar(m);};
+  const camps=new DroneCamps({scene:engine.scene,heightmap,spawn:registerDrone,vfx,onCapture:(faction,camp,source)=>{grantTeamXp(faction,CAMPS.xp);if(source?.metrics)source.metrics.captures++;telemetry.record('camp-captured',{faction,camp:camp.index});}});
+  const director=new TeamDirector(telemetry);
   hud.init(hero, { blue: blueTeam, red: redTeam });
   cameraRig.setTarget(hero.position);
 
+  const training=trainingMode?new TrainingDirector({hero,scene:engine.scene,units:allUnits,heightmap,camps,spawn:registerDrone,onComplete:()=>endMatch(true,'training-complete')}):null;
+  if(training){worldUI.ensureHPBar(training.dummy);unitRegistry.push({unit:training.dummy,faction:'neutral'});}
   let lPrev = false, vPrev = false, xPrev = false, oPrev = false, bPrev = false;
   let freeFly = false;
   let bossSpawned = false;
+  let bossState='waiting',bossNextSpawn=BOSS.spawnTime,bossWinner=null;
+  let dangerUntil=0,lastCoreHp=nexusBlue.hp;const breached=new Set();
   let bossTimer = 0;
   let matchTime = 0;
   let matchOver = false;
@@ -345,13 +359,13 @@ async function main() {
   let updateErrorLogged = false;
   let visionTimer=0;
   const feed=document.createElement('div');feed.id='battle-feed';document.body.append(feed);
-  function noteDeath(victim){const killer=victim.lastAttacker;const line=document.createElement('div');const name=killer?.name||(killer?.isTower?'ТУРЕЛЬ':'ДРОНЫ');line.textContent=name+'  ›  '+victim.name;line.className=killer?.faction==='blue'?'feed-blue':'feed-red';feed.prepend(line);while(feed.children.length>4)feed.lastChild.remove();setTimeout(()=>line.remove(),5500);}
+  function noteDeath(victim){telemetry.record('hero-death',{faction:victim.faction,hero:victim.id,killer:victim.lastAttacker?.id||victim.lastAttacker?.mesh?.name});const killer=victim.lastAttacker;const line=document.createElement('div');const name=killer?.name||(killer?.isTower?'ТУРЕЛЬ':'ДРОНЫ');line.textContent=name+'  ›  '+victim.name;line.className=killer?.faction==='blue'?'feed-blue':'feed-red';feed.prepend(line);while(feed.children.length>4)feed.lastChild.remove();setTimeout(()=>line.remove(),5500);}
 
 
   function spawnBoss() {
-    if (bossSpawned) return;
-    bossSpawned = true;
-    const boss = new Boss({ x: MAP_W * 0.5, z: MAP_H * 0.35 });
+    if (bossState==='active') return;
+    bossSpawned = true;bossState='active';bossWinner=null;telemetry.record('boss-spawn');
+    const boss = new Boss({ x:BOSS.position[0],z:BOSS.position[1] });
     allUnits.push(boss);
     unitRegistry.push({ unit: boss, faction: 'neutral' });
     engine.scene.add(boss.mesh);
@@ -398,33 +412,36 @@ async function main() {
     }
   }
 
-  function endMatch(win) {
+  function endMatch(win,reason='core-destroyed') {
     if (matchOver) return;
     matchOver = true;
+    telemetry.result={winner:win===null?null:win?'blue':'red',reason,time:matchTime};telemetry.record('match-end',telemetry.result);
     pauseMenu.inMatch=false;
     pauseMenu.button.classList.add('hidden');
     executor.projectiles.clear();
     engine.stop();
     equipmentPicker.hide();
     talentPicker.hide();
-    ClientProfile.record({win,heroId:hero.id,heroName:hero.name,kills:hero.kills,deaths:hero.deaths,time:matchTime,equipment:{...hero._equipment}});
+    ClientProfile.record({win,heroId:hero.id,heroName:hero.name,kills:hero.kills,deaths:hero.deaths,time:matchTime,equipment:{...hero._equipment},metrics:{...hero.metrics},reason,seed,training:trainingMode});
 
     const title = document.getElementById('result-title');
-    title.textContent = win ? 'VICTORY' : 'DEFEAT';
-    title.style.color = win ? '#4ad46b' : '#e04040';
+    document.getElementById('result-screen').classList.toggle('result-loss',win===false);
+    title.textContent = win===null?'DRAW':win?'VICTORY':'DEFEAT';
+    title.style.color = win===null?'#e0c084':win?'#4ad46b':'#e04040';
 
     const mins = Math.floor(matchTime / 60);
     const secs = String(Math.floor(matchTime % 60)).padStart(2, '0');
     const renderTeam = (members, faction) => (members || []).slice(0, MATCH.teamSize).map((u, idx) => {
       const name = (u.name || u.id || `SENTINEL ${idx + 1}`).toUpperCase();
       const role = (u.role || 'SENTINEL').toUpperCase();
-      const isMvp = members.reduce((best, m) => ((m.kills || 0) > (best.kills || 0) ? m : best), members[0] || u) === u;
+      const contribution=m=>Object.entries(MATCH.mvpWeights).reduce((sum,[key,weight])=>sum+(m.metrics?.[key]||0)*weight,0);
+      const isMvp=members.reduce((best,m)=>contribution(m)>contribution(best)?m:best,members[0]||u)===u;
       return `<div class="result-card ${faction} ${isMvp ? 'mvp' : ''}">
         <div class="result-card-portrait">${name.slice(0,1)}</div>
         <div class="result-card-name">${name}</div>
         <div class="result-card-role">${role}</div>
         <div class="result-card-kd"><b>${u.kills || 0}</b><span>K</span><b>${u.deaths || 0}</b><span>D</span></div>
-        <div class="result-card-level">TEAM LV ${u.level || 1}</div>
+        <div class="result-card-level">LV ${u.level||1}</div><div class="result-contribution">Строения: ${Math.round(u.metrics.structureDamage)}<br>Лечение: ${Math.round(u.metrics.healing)} · Щит: ${Math.round(u.metrics.shielding)}<br>Захваты: ${u.metrics.captures}</div>
         ${isMvp ? '<div class="result-mvp">MVP</div>' : ''}
       </div>`;
     }).join('');
@@ -433,7 +450,7 @@ async function main() {
       <div class="result-team-label blue">YOUR TEAM</div>
       <div class="result-team-row">${renderTeam(blueTeam, 'blue')}</div>
       <div class="result-team-label red">ENEMY TEAM</div>
-      <div class="result-team-row">${renderTeam(redTeam, 'red')}</div>`;
+      <div class="result-team-row">${renderTeam(redTeam, 'red')}</div><div class="result-recap"><b>ХОД ОПЕРАЦИИ</b>${telemetry.events.filter(e=>['tower-destroyed','core-breached','camp-captured','boss-killed'].includes(e.type)).slice(-6).map(e=>`<span>${Math.floor(e.time/60)}:${String(Math.floor(e.time%60)).padStart(2,'0')} · ${({'tower-destroyed':'Пала башня','core-breached':'Открыт Нексус','camp-captured':'Взято подкрепление','boss-killed':'Конструкт уничтожен'})[e.type]} · ${e.faction==='blue'?'синие':'красные'} ${e.lane||''}</span>`).join('')}</div>`;
 
     if (hud.root) hud.root.classList.add('hidden');
     if (crosshair) crosshair.style.display = 'none';
@@ -480,9 +497,9 @@ async function main() {
 
     }
 
-    if (!bossSpawned && bossTimer >= BOSS.spawnTime) spawnBoss();
+    if (!trainingMode&&bossState!=='active'&&matchTime>=bossNextSpawn) spawnBoss();
     bossTimer += dt;
-    matchTime += dt;
+    matchTime += dt;telemetry.time=matchTime;
 
     // Loadout slots come online with team levels, mirroring the source game's
     // in-match equipment progression instead of applying everything at spawn.
@@ -490,17 +507,15 @@ async function main() {
     for(const bot of bots)Loadout.activateForLevel(bot,bot.level);
     if(hero.isDead&&equipmentPicker.isOpen())equipmentPicker.hide();
     const offer=Loadout.nextOffer(hero,teamLevel('blue'));
-    if(offer&&!hero.isDead&&!equipmentPicker.isOpen()&&!talentPicker.isOpen())equipmentPicker.show(hero,offer,()=>{vfx.ring(hero.position,1.2,0xc97039);input.clearActions();});
+    if(offer&&!hero.deferChoices&&!hero.isDead&&!equipmentPicker.isOpen()&&!talentPicker.isOpen())equipmentPicker.show(hero,offer,()=>{vfx.ring(hero.position,1.2,0xc97039);input.clearActions();});
 
     if (matchTime >= MATCH.duration && !matchOver) {
-      const bluePct = nexusBlue.hp / nexusBlue.maxHp;
-      const redPct = nexusRed.hp / nexusRed.maxHp;
-      if (Math.abs(bluePct - redPct) > 0.001) endMatch(redPct < bluePct);
-      else endMatch(teamScore('blue') >= teamScore('red'));
+      const outcome=resolveTimeout(nexusBlue,nexusRed,teamScore('blue'),teamScore('red'));
+      endMatch(outcome.winner===null?null:outcome.winner==='blue',outcome.reason);
       return;
     }
 
-    if (hero.pendingTalentLevels.length > 0 && !equipmentPicker.isOpen() && !talentPicker.isOpen() && !hero.isDead) {
+    if (hero.pendingTalentLevels.length > 0 && !hero.deferChoices && !equipmentPicker.isOpen() && !talentPicker.isOpen() && !hero.isDead) {
       const lvl = hero.pendingTalentLevels[0];
       talentPicker.show(hero, lvl, (talent) => {
         if (talent) hero.applyTalent(talent, lvl);
@@ -543,6 +558,7 @@ async function main() {
     }
     if (!hero.isDead && deadSet.has(hero)) deadSet.delete(hero);
 
+    director.update(dt,matchTime,allUnits,[...bots,...(hero.isAutomated?[hero]:[])],camps);
     for (const b of bots) {
       if (b.hp <= 0 && !b.isDead) {
         const killer = b.lastAttacker;
@@ -568,21 +584,23 @@ async function main() {
     nexusBlue.update(dt, heightmap);
     nexusRed.update(dt, heightmap);
 
+    if(nexusRed.hp<=0&&nexusBlue.hp<=0){endMatch(null,'mutual-destruction');return;}
     if (nexusRed.hp <= 0) { endMatch(true); return; }
     if (nexusBlue.hp <= 0) { endMatch(false); return; }
 
     const towerOpts = { heightmap, enemies: allUnits, onHit: onDirectHit, vfx };
-    for (const tower of towers) tower.update(dt, towerOpts);
+    for (const tower of trainingMode?[]:towers) tower.update(dt, towerOpts);
 
     for (const u of allUnits) {
       if (u.isBoss && u.hp > 0) u.update(dt, { heightmap, enemies: allUnits, onHit: onDirectHit, vfx });
     }
 
-    spawner.update(dt,registerDrone);
+    if(!trainingMode)spawner.update(dt,registerDrone);
     camps.update(dt);
+    training?.update(dt);if(matchOver)return;
 
     for (const m of minions) {
-      if (m.hp > 0) m.update(dt, { heightmap, enemies: allUnits, allUnits, onHit: onDirectHit });
+      if (m.hp > 0) m.update(dt, { heightmap, enemies: allUnits, allUnits, onHit: onDirectHit, projectiles:executor.projectiles });
     }
 
     for (let i = 0; i < allUnits.length; i++) {
@@ -649,8 +667,9 @@ async function main() {
         if (u.isBoss) {
           const winnerFaction = u.lastAttacker && (u.lastAttacker.faction === 'blue' || u.lastAttacker.faction === 'red')
             ? u.lastAttacker.faction
-            : 'blue';
-          for (const member of teamUnits(winnerFaction)) member.towerBuffTimer = BOSS.buffDuration;
+            : null;
+          for (const member of winnerFaction?teamUnits(winnerFaction):[]) member.towerBuffTimer = BOSS.buffDuration;
+          bossState='cooldown';bossWinner=winnerFaction;bossNextSpawn=matchTime+BOSS.respawnTime;telemetry.record('boss-killed',{faction:winnerFaction});
           engine.scene.remove(u.mesh);
           engine.scene.remove(u.shadow.mesh);
           const ai = allUnits.indexOf(u);
@@ -662,7 +681,7 @@ async function main() {
           // No last-hit economy: when a drone dies, the opposing team receives
           // the shared experience packet.
           const faction = u.faction === 'blue' ? 'red' : 'blue';
-          if(!u.isCampGuard)grantTeamXp(faction, xpForKill(u));
+          if(!u.isCampGuard&&!u.retired)grantTeamXp(faction, xpForKill(u));
           engine.scene.remove(u.mesh);
           engine.scene.remove(u.shadow.mesh);
           const mi = minions.indexOf(u);
@@ -673,6 +692,7 @@ async function main() {
           if (ri >= 0) unitRegistry.splice(ri, 1);
           worldUI.removeHPBar(u);u.dispose();deadSet.delete(u);
         } else if (u.isTower) {
+          telemetry.record('tower-destroyed',{faction:u.faction,lane:u.lane,stage:u.stage});
           const faction = u.faction === 'blue' ? 'red' : 'blue';
           grantTeamXp(faction, xpForKill(u));
         }
@@ -695,6 +715,7 @@ async function main() {
       cameraRig.update(dt, { heroPos: hero.position, heightmap });
     }
 
+    arena.updateFocus(hero,engine.camera,engine.renderer);
     dayNight.update(dt * timeScale);
     dayNight.applyTo(engine);
 
@@ -702,8 +723,16 @@ async function main() {
     if(visionTimer<=0){visionTimer=VISION.interval;const scouts=allUnits.filter(u=>u.faction==='blue'&&u.hp>0&&!u.isDead);for(const u of allUnits){if(u.faction==='blue'||u.isTower||u.isNexus)u.visibleToPlayer=true;else u.visibleToPlayer=scouts.some(a=>a.position.distanceTo(u.position)<(a.isHero?VISION.hero:a.isTower||a.isNexus?VISION.tower:VISION.minion));if(u.faction!=='blue'&&!u.isDead)u.mesh.visible=u.visibleToPlayer;}}
     fow.update(engine.camera, allUnits, isNight);
 
+    for(const core of [nexusBlue,nexusRed])if(!core.isProtected()&&!breached.has(core)){breached.add(core);telemetry.record('core-breached',{faction:core.faction});}
+    if(nexusBlue.hp<lastCoreHp)dangerUntil=matchTime+STRUCTURES.baseAlertDuration;lastCoreHp=nexusBlue.hp;
+    const baseDanger=matchTime<dangerUntil||allUnits.some(u=>u.hp>0&&!u.isDead&&u.faction==='red'&&u.position.distanceTo(nexusBlue.position)<AI.defenseRadius);
+    if(!telemetry.counts['first-contact']&&[hero,...bots].some(u=>u.metrics.heroDamage>0))telemetry.record('first-contact');
     worldUI.update(allUnits, dt, buffs);
     hud.update(dt, hero, matchTime, Math.max(0, BOSS.spawnTime - bossTimer), bossSpawned, {
+      objective:{status:bossState,remaining:Math.max(0,bossNextSpawn-matchTime),winner:bossWinner,position:BOSS.position},
+      baseDanger,coreProtected:nexusBlue.isProtected(),
+      trainingTarget:training?.target,
+      choicesPending:!!(offer||hero.pendingTalentLevels.length),onChoicesClick:()=>{hero.deferChoices=false;},
       blueScore: teamScore('blue'),
       redScore: teamScore('red'),
       blueLevel: teamLevel('blue'),
@@ -722,7 +751,7 @@ async function main() {
     if (hudDebug) {
       const cam = cameraRig.camera.position;
       const xpStr = hero.level >= PROGRESSION.maxLevel ? 'MAX' : `${Math.round(hero.xp)}/${hero.xpToNext}`;
-      const bossStr = bossSpawned ? 'Neutral Core Active' : `Core in ${Math.max(0, BOSS.spawnTime - bossTimer).toFixed(0)}s${debugEnabled?' (B: spawn)':''}`;
+      const bossStr = `${bossState} ${Math.max(0,bossNextSpawn-matchTime).toFixed(0)}s`;
       const buffStr = hero.towerBuffTimer > 0 ? `TOWER BUFF ${hero.towerBuffTimer.toFixed(0)}s` : '';
       const respawnStr = hero.isDead ? `RESPAWN IN ${hero.respawnTimer.toFixed(1)}s` : '';
       const stanceStr = hero.stance ? `  [${hero.stance}]` : '';
@@ -744,6 +773,8 @@ async function main() {
       return {
         version: BUILD_VERSION,
         status: matchOver ? 'finished' : pauseMenu.paused?'paused':'playing',
+        seed,mode:trainingMode?'training':'operation',training:training?{phase:training.phase,target:training.target}:null,objective:{status:bossState,remaining:Math.max(0,bossNextSpawn-matchTime),winner:bossWinner},
+        result:telemetry.result,
         models:ModelLibrary.available,
         projectiles:executor.projectiles.active.length,
         pickups:pickups.snapshot(),
@@ -764,10 +795,12 @@ async function main() {
           level: u.level || 0,
           isDead: !!u.isDead,
           kills: u.kills || 0,
-          deaths: u.deaths || 0
+          deaths: u.deaths || 0,
+          lane:u.lane,protected:!!u.isProtected?.(),metrics:u.metrics?{...u.metrics}:undefined,task:u.assignment?.kind
         }))
       };
     },
+    getTelemetry:()=>telemetry.snapshot(),
     step: (dt = 1/60) => {
       if(!Number.isFinite(dt)||dt<=0||dt>0.05)throw new Error('step: dt должен быть 0 < dt <= 0.05');
       _doUpdate(dt);
@@ -781,7 +814,7 @@ async function main() {
       if (!updateErrorLogged) { updateErrorLogged = true; console.error('[update loop] EXCEPTION', e); const box=document.getElementById('boot-error');box.style.display='block';box.textContent='Ошибка матча: '+e.message;engine.stop(); }
     }
   });
-  if(testMode){engine.stop();window.ASH_VEIL_TEST={hero,bots,allUnits,input,engine,executor,buffs,pauseMenu,pickups,camps,heightmap,ModelLibrary,Loadout,equipmentPicker,grantTeamXp,endMatch,talentPicker,advance:(seconds)=>{if(!Number.isFinite(seconds)||seconds<0||seconds>1200)throw new Error('advance: 0–1200 seconds');for(let t=0;t<seconds;t+=1/30)_doUpdate(Math.min(1/30,seconds-t));return window.ASH_VEIL_API.getState();}};}
+  if(testMode){engine.stop();window.ASH_VEIL_TEST={hero,bots,allUnits,input,engine,executor,buffs,pauseMenu,pickups,camps,heightmap,ModelLibrary,Loadout,equipmentPicker,telemetry,director,training,spawnDrone:registerDrone,grantTeamXp,endMatch,talentPicker,advance:(seconds)=>{if(!Number.isFinite(seconds)||seconds<0||seconds>1200)throw new Error('advance: 0–1200 seconds');for(let t=0;t<seconds;t+=1/30)_doUpdate(Math.min(1/30,seconds-t));return window.ASH_VEIL_API.getState();}};}
 }
 
 main().catch(e => {console.error(e);const box=document.getElementById('boot-error');box.style.display='block';box.textContent='Ошибка запуска: '+e.message;});

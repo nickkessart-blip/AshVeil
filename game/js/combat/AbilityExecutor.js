@@ -158,7 +158,7 @@ export class AbilityExecutor {
     const p = ability.params || {};
     const range = p.range ?? 12;
     const damage = ability===source.data?.abilities?.lmb ? (p.damage??source.data.stats.attackDamage)+(source.stats.attackDamage-source.data.stats.attackDamage)+(p.flatDamage||0) : (p.damage??60);
-    if(this.vfx&&(!this.listener||source.position.distanceTo(this.listener.position)<22))this.vfx.beam({x:source.position.x+aimDir.x*.45,y:source.position.y+1.05,z:source.position.z+aimDir.z*.45},{x:source.position.x+aimDir.x*.9,y:source.position.y+1.05,z:source.position.z+aimDir.z*.9},0xffe2a7);
+    if(this.vfx&&(!this.listener||source.position.distanceTo(this.listener.position)<22)){const muzzle=source.visual?.muzzle?.()||{x:source.position.x+aimDir.x*.45,y:source.position.y+1.05,z:source.position.z+aimDir.z*.45};this.vfx.beam(muzzle,{x:muzzle.x+aimDir.x*.4,y:muzzle.y,z:muzzle.z+aimDir.z*.4},0xffe2a7);}
     const params={...p,_spell:ability!==source.data?.abilities?.lmb};if(source.talentMods?.executeKunai)params.execute=true;
     return this.projectiles.shoot({source,direction:aimDir,range,speed:p.speed??PROJECTILES.speed,radius:p.radius??PROJECTILES.radius,color:source.faction==='red'?0xff9e5b:0xb9e6ff,pierce:!!p.pierce,hit:target=>{this._applyHit([target],damage,source,params);this._reportCast(ability.id,1,0,1);}});
   }
@@ -174,13 +174,13 @@ export class AbilityExecutor {
     const p=ability.params;let best=null,distance=Infinity;
     for(const u of this._allies(source)){if(u===source||u.hp>=u.maxHp)continue;const dx=u.position.x-source.position.x,dz=u.position.z-source.position.z,along=dx*aimDir.x+dz*aimDir.z,perp=Math.abs(dx*aimDir.z-dz*aimDir.x);if(along<0||along>p.range||perp>1.6)continue;if(along<distance){best=u;distance=along;}}
     if(!best)best=source;
-    if(best.hp>=best.maxHp)return false;best.hp=Math.min(best.maxHp,best.hp+p.heal);this.vfx?.beam({...source.position,y:source.position.y+1.2},{...best.position,y:best.position.y+1.2},0x8fddab);this.vfx?.ring(best.position,.7,0x8fddab);this.audio?.playHeal();return true;
+    if(best.hp>=best.maxHp)return false;const restored=Math.min(best.maxHp-best.hp,p.heal);best.hp+=restored;if(source.metrics)source.metrics.healing+=restored;this.vfx?.beam({...source.position,y:source.position.y+1.2},{...best.position,y:best.position.y+1.2},0x8fddab);this.vfx?.ring(best.position,.7,0x8fddab);this.audio?.playHeal();return true;
   }
-  _healArea(ability,source){const p=ability.params;for(const u of this._allies(source)){if(u.position.distanceTo(source.position)>p.radius)continue;u.hp=Math.min(u.maxHp,u.hp+p.heal);if(p.shieldAmount)u.shield={amount:Math.max(u.shield?.amount||0,p.shieldAmount),expires:p.duration||3};this.vfx?.ring(u.position,1,0x8fddab);}return true;}
+  _healArea(ability,source){const p=ability.params;for(const u of this._allies(source)){if(u.position.distanceTo(source.position)>p.radius)continue;const restored=Math.min(u.maxHp-u.hp,p.heal);u.hp+=restored;if(source.metrics)source.metrics.healing+=restored;if(p.shieldAmount)u.shield={amount:Math.max(u.shield?.amount||0,p.shieldAmount),expires:p.duration||3,source};this.vfx?.ring(u.position,1,0x8fddab);}return true;}
 
   _shield(ability, source, aimDir) {
     const p = ability.params || {};
-    source.shield = { amount: p.shieldAmount ?? 100, expires: p.duration ?? 4 };
+    source.shield = { source, amount: p.shieldAmount ?? 100, expires: p.duration ?? 4 };
     if (this.vfx) this.vfx.ring(source.position, 1.2, 0x4aa0ff);
     return true;
   }

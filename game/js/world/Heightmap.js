@@ -4,6 +4,9 @@ export class Heightmap {
     this.h = h;
     this.data = new Float32Array(w * h);
     this.obstacles=[];
+    this._obstacleCell = 8;
+    this._obstacleIndex = [];
+    this._indexedObstacleCount = -1;
   }
 
   getHeightAt(wx, wz) {
@@ -26,13 +29,80 @@ export class Heightmap {
 
   addObstacle(x,z,w,d) {this.obstacles.push({x,z,w,d});}
 
+  _indexObstacles() {
+    const cell = this._obstacleCell;
+    const cols = Math.ceil(this.w / cell), rows = Math.ceil(this.h / cell);
+    const index = new Array(cols * rows);
+    for (const o of this.obstacles) {
+      const x0 = Math.max(0, Math.floor((o.x - Math.abs(o.w) * .5) / cell));
+      const x1 = Math.min(cols - 1, Math.floor((o.x + Math.abs(o.w) * .5) / cell));
+      const z0 = Math.max(0, Math.floor((o.z - Math.abs(o.d) * .5) / cell));
+      const z1 = Math.min(rows - 1, Math.floor((o.z + Math.abs(o.d) * .5) / cell));
+      for (let iz = z0; iz <= z1; iz++) {
+        for (let ix = x0; ix <= x1; ix++) {
+          const key = iz * cols + ix;
+          (index[key] ??= []).push(o);
+        }
+      }
+    }
+    this._obstacleIndex = index;
+    this._indexedObstacleCount = this.obstacles.length;
+  }
+
   isOpen(x,z,radius=.45) {
     if(x<radius+1||z<radius+1||x>this.w-radius-1||z>this.h-radius-1)return false;
-    return !this.obstacles.some(o=>Math.abs(x-o.x)<o.w*.5+radius&&Math.abs(z-o.z)<o.d*.5+radius);
+    // Keep the exact original rectangle test. The grid only removes distant
+    // candidates; lineClear still samples the same points at the same spacing.
+    if (!Number.isFinite(x) || !Number.isFinite(z) || !Number.isFinite(radius) || radius < 0) {
+      return !this.obstacles.some(o=>Math.abs(x-o.x)<o.w*.5+radius&&Math.abs(z-o.z)<o.d*.5+radius);
+    }
+    if (this._indexedObstacleCount !== this.obstacles.length) this._indexObstacles();
+    const cell = this._obstacleCell, cols = Math.ceil(this.w / cell), rows = Math.ceil(this.h / cell);
+    const x0 = Math.max(0, Math.floor((x - radius) / cell));
+    const x1 = Math.min(cols - 1, Math.floor((x + radius) / cell));
+    const z0 = Math.max(0, Math.floor((z - radius) / cell));
+    const z1 = Math.min(rows - 1, Math.floor((z + radius) / cell));
+    for (let iz = z0; iz <= z1; iz++) {
+      for (let ix = x0; ix <= x1; ix++) {
+        const candidates = this._obstacleIndex[iz * cols + ix];
+        if (!candidates) continue;
+        for (const o of candidates) {
+          if (Math.abs(x-o.x)<o.w*.5+radius&&Math.abs(z-o.z)<o.d*.5+radius) return false;
+        }
+      }
+    }
+    return true;
   }
 
   lineClear(x1,z1,x2,z2,radius=.45) {
     const distance=Math.hypot(x2-x1,z2-z1),steps=Math.max(1,Math.ceil(distance/.45));
+    if ([x1,z1,x2,z2,radius].every(Number.isFinite) && radius >= 0) {
+      if (this._indexedObstacleCount !== this.obstacles.length) this._indexObstacles();
+      const dx=x2-x1,dz=z2-z1,t=1/steps;
+      const firstX=x1+dx*t,firstZ=z1+dz*t,lastX=x1+dx,lastZ=z1+dz;
+      const lo=radius+1,hiX=this.w-radius-1,hiZ=this.h-radius-1;
+      // The sampled segment is inside a convex map rectangle iff its first
+      // and last samples are inside. The unsampled origin remains unsampled.
+      if(firstX<lo||firstZ<lo||firstX>hiX||firstZ>hiZ||lastX<lo||lastZ<lo||lastX>hiX||lastZ>hiZ)return false;
+      const cell=this._obstacleCell,cols=Math.ceil(this.w/cell),rows=Math.ceil(this.h/cell);
+      const minX=Math.min(firstX,lastX)-radius,minZ=Math.min(firstZ,lastZ)-radius;
+      const maxX=Math.max(firstX,lastX)+radius,maxZ=Math.max(firstZ,lastZ)+radius;
+      const ix0=Math.max(0,Math.floor(minX/cell)),ix1=Math.min(cols-1,Math.floor(maxX/cell));
+      const iz0=Math.max(0,Math.floor(minZ/cell)),iz1=Math.min(rows-1,Math.floor(maxZ/cell));
+      if((ix1-ix0+1)*(iz1-iz0+1)<=64){
+        const candidates=new Set();
+        for(let iz=iz0;iz<=iz1;iz++)for(let ix=ix0;ix<=ix1;ix++){
+          const bucket=this._obstacleIndex[iz*cols+ix];if(!bucket)continue;
+          for(const o of bucket)if(o.x+Math.abs(o.w)*.5>=minX&&o.x-Math.abs(o.w)*.5<=maxX&&o.z+Math.abs(o.d)*.5>=minZ&&o.z-Math.abs(o.d)*.5<=maxZ)candidates.add(o);
+        }
+        if(!candidates.size)return true;
+        for(let i=1;i<=steps;i++){
+          const p=i/steps,x=x1+dx*p,z=z1+dz*p;
+          for(const o of candidates)if(Math.abs(x-o.x)<o.w*.5+radius&&Math.abs(z-o.z)<o.d*.5+radius)return false;
+        }
+        return true;
+      }
+    }
     for(let i=1;i<=steps;i++){const t=i/steps;if(!this.isOpen(x1+(x2-x1)*t,z1+(z2-z1)*t,radius))return false;}
     return true;
   }

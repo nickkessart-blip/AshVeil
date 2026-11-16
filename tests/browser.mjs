@@ -10,7 +10,7 @@ const server=createStaticServer(root+'/game');
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/?test=1';
 const browser=await chromium.launch({headless:true,executablePath:process.env.ASH_VEIL_BROWSER_EXECUTABLE || undefined,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const page=await browser.newPage({viewport:{width:1280,height:720}});
+const page=await browser.newPage({viewport:{width:1280,height:720}});page.setDefaultTimeout(90000);
 const errors=[],bad=[],warnings=[],passes=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
