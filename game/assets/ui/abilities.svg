@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="rifle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="m7 27 7-8h19v8H20l-5 7H9l3-7m21-5h10M24 19v-5h10v5m-10 8 5 9h6l-4-9"/><path d="M17 22h9"/></g></symbol>
+<symbol id="melee" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 35 22-26 3 12-20 20m-9-9 13 11M8 43l8-8M9 10c-1 12 5 18 13 19"/></g></symbol>
+<symbol id="cone" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 39 16 8q19 5 24 24L8 39Zm0 0 16-19m-16 19 25-14"/><path d="m16 8 4 6m20 18-6-2"/></g></symbol>
+<symbol id="shield" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="m24 5 15 6v13c0 9-15 19-15 19S9 33 9 24V11L24 5Z"/><path d="M24 13v20m-9-10h18"/></g></symbol>
+<symbol id="grenade" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="28" r="12"/><path d="M20 16V9h10v7m-5-7V5h12l2 10M8 39l-4 4m36-4 4 4M7 22H2m39 0h5"/><path d="m19 23 10 10m-10 0 10-10"/></g></symbol>
+<symbol id="dash" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><path d="m26 9 15 15-15 15m-8-15h23M4 14h15M2 24h10m-8 10h15"/></g></symbol>
+<symbol id="heal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="18"/><path d="M19 11h10v8h8v10h-8v8H19v-8h-8V19h8Z"/></g></symbol>
+<symbol id="boost" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="m28 4-17 23h12l-2 17 17-24H26l2-16Z"/><path d="M9 10h8M4 18h7m27 16h6m-12 8h8"/></g></symbol>
+<symbol id="toggle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 19A17 17 0 0 1 38 12l3 6m-9-2 9 2 1-10M40 29A17 17 0 0 1 10 36l-3-6m9 2-9-2-1 10"/><circle cx="24" cy="24" r="5"/></g></symbol>
+<symbol id="passive" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24Z"/><circle cx="24" cy="24" r="7"/></g></symbol>
+</defs></svg>
