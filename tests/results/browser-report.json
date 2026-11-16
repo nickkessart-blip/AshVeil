@@ -1,0 +1,22 @@
+{
+  "passed": 14,
+  "passes": [
+    "Reference menu and eight heroes load through native modules",
+    "All seven client tabs perform their documented local action",
+    "Six-tier plan validation and three-preset persistence survive reload",
+    "Match opens three Tier A choices and equips a real armor bonus",
+    "Atlas stance multiplies equipment armor without overwriting the base stat",
+    "Tier B unlocks at team level three; equipment and talent choices are queued",
+    "All six tiers A-F equip once and allied bots follow the same unlocks",
+    "Repeated choices cannot stack a module twice",
+    "Damage modules affect ranged basic attacks while preserving authored base damage",
+    "Respawn preserves equipment and bonuses",
+    "F3 diagnostics responds to the real browser key code",
+    "Five-versus-five simulation continues with waves after loadout progression",
+    "Results save to the local profile and the next launch returns to the arsenal",
+    "No JavaScript errors, missing resources or duplicate Three warning"
+  ],
+  "errors": [],
+  "bad": [],
+  "warnings": []
+}

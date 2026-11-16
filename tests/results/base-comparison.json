@@ -1,0 +1,510 @@
+{
+  "base": "v3.4.0",
+  "files": [
+    {
+      "path": "DESIGN_DOC.md",
+      "status": "modified",
+      "sha256": "f3b613fbd295cd87e340e2a90689fa25d86fd1bf574b5449b93f0b552158be71"
+    },
+    {
+      "path": "GAME_BIBLE.md",
+      "status": "modified",
+      "sha256": "6d167f96e4b8f10088a937133ff61276349f9f90437aa172abd475c3444475d7"
+    },
+    {
+      "path": "README_FIRST.txt",
+      "status": "modified",
+      "sha256": "688fee0a88786b5039457600cbba7e91b53b5c8c17e327961a1bf6f6c2fa792a"
+    },
+    {
+      "path": "RELEASE_NOTES.txt",
+      "status": "modified",
+      "sha256": "174cba0dd323ff2613a0d4659cca822e5b5a6b93929afe0522dafd1768cb1071"
+    },
+    {
+      "path": "START_GAME.bat",
+      "status": "modified",
+      "sha256": "bc17ec77fffefe13e3d92503b600bc0ae9ac06274c73e99b9e0c01c871fbd90f"
+    },
+    {
+      "path": "data/balance.json",
+      "status": "modified",
+      "sha256": "d190fbb223d2ed8c842c8062098902046662bba700b3dd154fcc24b0de6c6058"
+    },
+    {
+      "path": "data/equipment.json",
+      "status": "unchanged",
+      "sha256": "b5982bbf5c14f27a56541d72a80f99a9fe5a733f8a741996b7594abcb0526919"
+    },
+    {
+      "path": "data/heroes/atlas.json",
+      "status": "modified",
+      "sha256": "60e081d6f83049d0704684f81f87dd94f8d684f50dd60a4e2459d20815357be1"
+    },
+    {
+      "path": "data/heroes/bulwark.json",
+      "status": "added",
+      "sha256": "91800d07b0e51166a542668c53baa764ff9246cf4ab2944f90883d770d833dba"
+    },
+    {
+      "path": "data/heroes/flatline.json",
+      "status": "added",
+      "sha256": "390af1d8444fc42050ea8f3cb3468fc87806955b4e935ebd0bab362fdd9c577b"
+    },
+    {
+      "path": "data/heroes/kael.json",
+      "status": "modified",
+      "sha256": "41d1feb6f96a2efcbbd1573e8a46c1e0a35a838770f3cfdbc7cb7cec05ee2205"
+    },
+    {
+      "path": "data/heroes/kenta.json",
+      "status": "modified",
+      "sha256": "7278eaf313909fa3b5461748303cd58d5f07738883c24a41502c290ec747e78f"
+    },
+    {
+      "path": "data/heroes/rin.json",
+      "status": "modified",
+      "sha256": "ae14f4a940d26f232d4796904f043060999d9869a9d6df0716bdf05741ecd8af"
+    },
+    {
+      "path": "data/heroes/striker.json",
+      "status": "added",
+      "sha256": "59bdd10162db50d0be9e0a409cf8fe450b6f01864e5d9f2e84a01918cddf4b33"
+    },
+    {
+      "path": "data/heroes/weaver.json",
+      "status": "modified",
+      "sha256": "403359e68a7665d5dbb181b3f3ae4b046accd0cedfece5deae74947e55590bed"
+    },
+    {
+      "path": "data/perks.json",
+      "status": "unchanged",
+      "sha256": "9b56bb7a888572797517e36c7693d18c2af509e981c9245037d1c8ede5dd5e04"
+    },
+    {
+      "path": "game/assets/audio/ash-drift.ogg",
+      "status": "added",
+      "sha256": "ca9f405c30eca17e58e2cfc84b5db5cb95a577924df6f6e848270ce60ec8dc38"
+    },
+    {
+      "path": "game/assets/models/Textures/colormap.png",
+      "status": "added",
+      "sha256": "4d0867c3c3c8c539106f91fbc0987d0e1b7d2811362d1daed593169c7d3b0fdc"
+    },
+    {
+      "path": "game/assets/models/blaster-a.glb",
+      "status": "added",
+      "sha256": "d6d6fe0ec5baf21d7717449220799d45b95d2d663ace7b22612b255dc1a8b308"
+    },
+    {
+      "path": "game/assets/models/blaster-e.glb",
+      "status": "added",
+      "sha256": "df3e35c9286d7bfe8bde2ff7231ef40ff89b1e7caa52fbf80ea685cb601de3ca"
+    },
+    {
+      "path": "game/assets/models/blaster-j.glb",
+      "status": "added",
+      "sha256": "d0d077820b8b840e0f41947dcb4d05960d94ede7431ae3c5e137847771a2f6a1"
+    },
+    {
+      "path": "game/assets/models/blaster-r.glb",
+      "status": "added",
+      "sha256": "ab0b5f51ecff405238727626d558414750a9946d5e255cd1dc8bf81eebe1f1e2"
+    },
+    {
+      "path": "game/assets/models/crate-small.glb",
+      "status": "added",
+      "sha256": "00ed47c02a5016c11ce5ea0bd54888d120f3a112c5eab79dc4bd4ab878ceb805"
+    },
+    {
+      "path": "game/assets/models/grenade-a.glb",
+      "status": "added",
+      "sha256": "8b67f9500005efee816f3fe72eb00bcded0282f7a9916f4436bf923877d8a89f"
+    },
+    {
+      "path": "game/assets/models/scifi-female.glb",
+      "status": "added",
+      "sha256": "6f8680e5c9afe2c23a30ca093a97601e2a08715f7fe13ab1bb94600031687092"
+    },
+    {
+      "path": "game/assets/models/soldier-female.glb",
+      "status": "added",
+      "sha256": "8df8a98f513dd2236789992f575dbab9552a724e6dd9ce9d2e061690eccfa439"
+    },
+    {
+      "path": "game/assets/models/swat.glb",
+      "status": "added",
+      "sha256": "a835107bac833eb916c494e10997ae1709e85957ea6f6c59ace3c9a66f6d1fec"
+    },
+    {
+      "path": "game/assets/portraits/atlas.webp",
+      "status": "added",
+      "sha256": "a9e9dd16c625108874c4f097991c73d40d7f27c1987fe1136e104926947e03e9"
+    },
+    {
+      "path": "game/assets/portraits/bulwark.webp",
+      "status": "added",
+      "sha256": "0a7ef9eeb5e09a3572cf6257383b6d9bcc57a0ecebaa44304e7f0dbb6c8092bd"
+    },
+    {
+      "path": "game/assets/portraits/flatline.webp",
+      "status": "added",
+      "sha256": "a0ed346a574102119111e14a5721065c81a576bbd7c09a6bbd3b2be0d322d849"
+    },
+    {
+      "path": "game/assets/portraits/kael.webp",
+      "status": "added",
+      "sha256": "227deef76d20d6e42357bcb7562a7667f86e7d19331d89168cf0186eee341a37"
+    },
+    {
+      "path": "game/assets/portraits/kenta.webp",
+      "status": "added",
+      "sha256": "08cb12b0f49c81b616e2ef328e75f9e2d10b4d7d5512229f7c72f015fc05c651"
+    },
+    {
+      "path": "game/assets/portraits/rin.webp",
+      "status": "added",
+      "sha256": "ee54f57b6e523ce2e2a0b1469e33953a463674199d0aa97f081cd2760b576795"
+    },
+    {
+      "path": "game/assets/portraits/striker.webp",
+      "status": "added",
+      "sha256": "a258023efd7f80a6c166809203a3205fb2ccdec48f75dd1377e7e932c5a8017c"
+    },
+    {
+      "path": "game/assets/portraits/weaver.webp",
+      "status": "added",
+      "sha256": "3a6c38020a76cd717dee943c4c1b4951298d8b0b07233efe32be24c0a9f99a56"
+    },
+    {
+      "path": "game/assets/ui/abilities.svg",
+      "status": "added",
+      "sha256": "e26944fed30e5569b27f51d05ce3899678cf859688f856f14c7fd71988dc0609"
+    },
+    {
+      "path": "game/assets/ui/equipment.svg",
+      "status": "unchanged",
+      "sha256": "09db8e7469b00f1da382b2ddd8c6b1b35c66c60ef15944a47c8146de543d7f69"
+    },
+    {
+      "path": "game/assets/ui/favicon.svg",
+      "status": "unchanged",
+      "sha256": "68321ca1e2c724205c530f7dcaa80111f6212c1370a8945fbb7dbef667a8f4fa"
+    },
+    {
+      "path": "game/css/style.css",
+      "status": "modified",
+      "sha256": "442550cbb3a8336edee914408e62a7b1841b7923517cb79e29af22702eb1d993"
+    },
+    {
+      "path": "game/index.html",
+      "status": "unchanged",
+      "sha256": "faf629aa6f12dd0ed3de303c178dd5b8a31b6abfeab91d446d89a02d49563bbf"
+    },
+    {
+      "path": "game/js/ai/BotBrain.js",
+      "status": "modified",
+      "sha256": "045ecaac8ddb5852530abb8f2871b2a0f59fbc3d9ff1ac20643793025db27393"
+    },
+    {
+      "path": "game/js/ai/Navigator.js",
+      "status": "added",
+      "sha256": "d762bc9e87f527af92d14481f1e8c9955be08f7e6e004ef2ecb6c236e19333ea"
+    },
+    {
+      "path": "game/js/combat/AbilityExecutor.js",
+      "status": "modified",
+      "sha256": "4bdebd9a6d5f22f72f05c1aa00b9cc7f62710cc0950213376f65e30a007a0a2a"
+    },
+    {
+      "path": "game/js/combat/Buffs.js",
+      "status": "unchanged",
+      "sha256": "c74e0302b8f8a41c650789f5d8287568c7622b53ae69b17da49aa8116cd9e67a"
+    },
+    {
+      "path": "game/js/combat/Damage.js",
+      "status": "modified",
+      "sha256": "f8d68224248232b291fffc56f3d50ce1517a12ccce25e7fe9e005a36c0b978e7"
+    },
+    {
+      "path": "game/js/combat/ProjectileSystem.js",
+      "status": "added",
+      "sha256": "052f86161af4fa5b247b148e200e449546d02d36ce9916caf5d562c4959899e3"
+    },
+    {
+      "path": "game/js/config.js",
+      "status": "modified",
+      "sha256": "c895ab5f41de3e766adf07f55f26b24049a64d0e51103374b5d07bd0d82ae7cd"
+    },
+    {
+      "path": "game/js/core/AudioEngine.js",
+      "status": "modified",
+      "sha256": "0696a9c228a06361ed9cc1e1302d1827ce150b3bc39128da2d80ff002f11dfdd"
+    },
+    {
+      "path": "game/js/core/CameraRig.js",
+      "status": "modified",
+      "sha256": "8da570fb5f4950bb9f7ca96b02891adf54745348f41616e9a601b43531a71e4f"
+    },
+    {
+      "path": "game/js/core/Engine.js",
+      "status": "modified",
+      "sha256": "e4945d7024ec2599412a08bab2144a738f3742d50b44b6e21a773f12de012c3b"
+    },
+    {
+      "path": "game/js/core/Input.js",
+      "status": "unchanged",
+      "sha256": "a6825f6c7815596e873015bc2b6279e0e16b3559ca0ab11c2a782a829fe92e0b"
+    },
+    {
+      "path": "game/js/core/Settings.js",
+      "status": "unchanged",
+      "sha256": "a7438d899eb4b2d4cac288944ae03fce5bc9adf5136d9e7694b6776a9afed820"
+    },
+    {
+      "path": "game/js/entities/Boss.js",
+      "status": "unchanged",
+      "sha256": "2db3280190a54f59b0c813435a8ff1bef08225048f811994a56879f2c7ecfb86"
+    },
+    {
+      "path": "game/js/entities/Bot.js",
+      "status": "modified",
+      "sha256": "7b465b8c5d537d049c8944da7aeca5b45cf2f495a3dada32c99e6f9c1d7003d8"
+    },
+    {
+      "path": "game/js/entities/Dummy.js",
+      "status": "unchanged",
+      "sha256": "f6955e6850bab4a5286413310c0b32d65d8656bdac0f1ced8166177bfd787053"
+    },
+    {
+      "path": "game/js/entities/Hero.js",
+      "status": "modified",
+      "sha256": "2c7f80514eb8159aff42e61ab391faf3a5cb365ea700bca04ebaf2e76ab08c68"
+    },
+    {
+      "path": "game/js/entities/Nexus.js",
+      "status": "modified",
+      "sha256": "c2ab7338280bce5e73f27e2b788a8ec2594559a214f1870062d409c5ba05e426"
+    },
+    {
+      "path": "game/js/entities/Tower.js",
+      "status": "modified",
+      "sha256": "4c329ff17916991ed3075b9a8e9b8f985d333029327d461a26600a07c9731dbf"
+    },
+    {
+      "path": "game/js/entities/Unit.js",
+      "status": "modified",
+      "sha256": "644be3b8ab5f7301274d7d1d91be8970c8a6883edf458f9f45ab975330f4a77a"
+    },
+    {
+      "path": "game/js/entities/minion.js",
+      "status": "modified",
+      "sha256": "7bd0cedf0c7d111f740e1db6aa9ca05fbe4e9331b50b54dec8939d0837a8828f"
+    },
+    {
+      "path": "game/js/fx/BlobShadow.js",
+      "status": "unchanged",
+      "sha256": "0d8a554965ebe51d0f1425aca205e5707f616b034bfd6eebe7c07c215470c6e6"
+    },
+    {
+      "path": "game/js/fx/FogOfWar.js",
+      "status": "unchanged",
+      "sha256": "bf5ca2aec39fa7b5797f529795eb34210295c84e555beb6bbe7eaf90d4873377"
+    },
+    {
+      "path": "game/js/fx/VFXPlayer.js",
+      "status": "modified",
+      "sha256": "5207ad4b5545d2cf5f5bac23cd515e50807cffe595875ec889483a7d80a2c5b9"
+    },
+    {
+      "path": "game/js/fx/WorldUI.js",
+      "status": "modified",
+      "sha256": "6df00258942f1371a3cd9c1474d6b7b7042f0f51c1c978f96c97c6cc27708610"
+    },
+    {
+      "path": "game/js/generated/balance-data.js",
+      "status": "modified",
+      "sha256": "266f5003ee8dd59db7dc2537c04bb85e43e683d6dfad5800a5ea90841af91e78"
+    },
+    {
+      "path": "game/js/generated/equipment-data.js",
+      "status": "unchanged",
+      "sha256": "9fb099f86024d4ac5a7a0a26c5cfa99cff4665de368a14c00a463bfae0b5b3fa"
+    },
+    {
+      "path": "game/js/generated/heroes-data.js",
+      "status": "modified",
+      "sha256": "9407d9b6b15390082cfd09ef159fe6d4aa9e4dcd4ebb289e5949e50412ea4376"
+    },
+    {
+      "path": "game/js/generated/perks-data.js",
+      "status": "unchanged",
+      "sha256": "51d992a9a4452a9bbc7baef558a20ec434f2d854a9284799b9efb11decab12b6"
+    },
+    {
+      "path": "game/js/loaders/HeroLoader.js",
+      "status": "modified",
+      "sha256": "3d6b8937971c0bdedf6ebbf3aec24d6ca404a66038e9c6d59934329d493e5a97"
+    },
+    {
+      "path": "game/js/loaders/ModelLibrary.js",
+      "status": "added",
+      "sha256": "db3fb0fbafe7501b51f0939c7f304381aca88cd84263ed1c52735bf02acf8b6d"
+    },
+    {
+      "path": "game/js/main.js",
+      "status": "modified",
+      "sha256": "d798d3e2bc785b4734763b5f1f9701ebb216fb9ba5d101bc88b332c2b8f21627"
+    },
+    {
+      "path": "game/js/systems/ClientProfile.js",
+      "status": "unchanged",
+      "sha256": "5632f205aa94716e2e33ddd4b3d3f930a7b85e35c7f043e2a3b8b1bebd4ab335"
+    },
+    {
+      "path": "game/js/systems/DroneCamps.js",
+      "status": "added",
+      "sha256": "b0899561bbc874b490820cca25d3f4bf4f7ca2d7db2876720b747987b9d6f804"
+    },
+    {
+      "path": "game/js/systems/HealthPickups.js",
+      "status": "added",
+      "sha256": "7328743f0b5909270f3f24a644a23ea8c1a63cec1de29f11b93051bfcbe97850"
+    },
+    {
+      "path": "game/js/systems/Loadout.js",
+      "status": "unchanged",
+      "sha256": "1569eb7147c9d1dd2240f7c6cda08b5670960597501dd0acd0b67a175e47c336"
+    },
+    {
+      "path": "game/js/systems/MinionSpawner.js",
+      "status": "unchanged",
+      "sha256": "1a11c1fdee062255013cc57278884ee4ee09c6d8f3291a65ac6510e000024c15"
+    },
+    {
+      "path": "game/js/systems/Talents.js",
+      "status": "modified",
+      "sha256": "d94e5be70c1894cf4e1dec63228612b0c3d0736d1a48a322aab001c1bd4081a0"
+    },
+    {
+      "path": "game/js/ui/EquipmentPicker.js",
+      "status": "unchanged",
+      "sha256": "8de46e5e974e99cd4fb7a86a331aa211c101b7803df29c2c67b5d2c080e8271a"
+    },
+    {
+      "path": "game/js/ui/HUD.js",
+      "status": "modified",
+      "sha256": "3648b104e07cdb51ccac7943d4fa1457d5094de8bf179a9e4661989bae8a87d3"
+    },
+    {
+      "path": "game/js/ui/Icons.js",
+      "status": "added",
+      "sha256": "083a615fbb3a6b13b2ba929439a01638fe9cb313e14a9f52487d95eb0a5c5520"
+    },
+    {
+      "path": "game/js/ui/LoadoutScreen.js",
+      "status": "unchanged",
+      "sha256": "74e2dda03cb75a4e5719b24db65bf84499d89bfcac45afee9ccc51cf0fb4fa54"
+    },
+    {
+      "path": "game/js/ui/MainMenu.js",
+      "status": "modified",
+      "sha256": "89c1ff6b54f91dac955d6db2346736fef3beccbcaa86f67829c0a70d3923a713"
+    },
+    {
+      "path": "game/js/ui/PauseMenu.js",
+      "status": "added",
+      "sha256": "e8c7f63cb23cdffaf0912a1e0869611a7a70376467c5838c24f0cbe9ba7bde4e"
+    },
+    {
+      "path": "game/js/ui/TalentPicker.js",
+      "status": "modified",
+      "sha256": "4b34e9c4f30174823c645bceaa4476736b8ae86616774587d715b3a942d94b44"
+    },
+    {
+      "path": "game/js/world/DayNight.js",
+      "status": "unchanged",
+      "sha256": "de056db30c865cb52bc8dbbe14055bdd82052b708997d4ec047d6830e704a9dc"
+    },
+    {
+      "path": "game/js/world/Heightmap.js",
+      "status": "modified",
+      "sha256": "c905556aab04bc8807c17d392fa4955c9497bf39516f882aa8d1cb68f5636dbc"
+    },
+    {
+      "path": "game/js/world/Map.js",
+      "status": "modified",
+      "sha256": "bb1df297e1d4049faf8f565fff861304162526e2fd372eccbf76cc0e5ed8cb86"
+    },
+    {
+      "path": "game/portrait-studio.html",
+      "status": "added",
+      "sha256": "5347897adc22f7976a585b159fe8329839c3c63824f4051c3fb9876e3ccea32f"
+    },
+    {
+      "path": "game/vendor/THREE-LICENSE.txt",
+      "status": "unchanged",
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "game/vendor/loaders/GLTFLoader.js",
+      "status": "added",
+      "sha256": "32e8ea1535e3016302dec82371beccd60e9cd371ee09fd8daee2ac45e8148a56"
+    },
+    {
+      "path": "game/vendor/three.module.js",
+      "status": "unchanged",
+      "sha256": "5916c8dfb5f4e3eede312de305345868d4a0a8105383b080c6985565d6e79b46"
+    },
+    {
+      "path": "game/vendor/utils/BufferGeometryUtils.js",
+      "status": "added",
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "game/vendor/utils/SkeletonUtils.js",
+      "status": "added",
+      "sha256": "e0dcb498b3383a032e6e934fcc5bfe07b5e99d4d4d1c77a7956fe935304abf5c"
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "sha256": "951dfde9adb343d89bffd30f3b463c9aa3c511f7955b8e752f343ecf33788570"
+    },
+    {
+      "path": "runtime/prepare-data.ps1",
+      "status": "unchanged",
+      "sha256": "f918dabae8f88347f078f93d98364ace71f5dccb862ed04387fe8d26095b698a"
+    },
+    {
+      "path": "runtime/server.cjs",
+      "status": "unchanged",
+      "sha256": "47fdb3fcb8e3623bbd03b20e23dce91276d46193758fa33db02fac01952c6f33"
+    },
+    {
+      "path": "runtime/server.ps1",
+      "status": "modified",
+      "sha256": "3c4eaa22355a0b1dbec84305d6330843396e5d5196c617ee825264e9cffa413a"
+    },
+    {
+      "path": "schema/equipment.schema.json",
+      "status": "unchanged",
+      "sha256": "2295c49a357901cf1de938b7dcf4d1ab3f973c2bf7ae104ed411d30010351aed"
+    },
+    {
+      "path": "tools/generate-score.py",
+      "status": "added",
+      "sha256": "ab0917c050a2cb7006edd40b8239dd5ee8d8b315d39d35f0f87a249fc21f6356"
+    },
+    {
+      "path": "tools/render-portraits.mjs",
+      "status": "added",
+      "sha256": "ab38dcd2b25848f164264f70fddb37dd849438704ca2fdf0665dbe9486228533"
+    },
+    {
+      "path": "tools/sync-data.mjs",
+      "status": "unchanged",
+      "sha256": "b4cf29a51a916f42752d2ee6508d4a1493018c838f4fa97de6874953312c04be"
+    }
+  ]
+}
