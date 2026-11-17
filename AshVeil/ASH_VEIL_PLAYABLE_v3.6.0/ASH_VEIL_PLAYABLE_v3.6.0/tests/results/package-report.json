@@ -1,0 +1,24 @@
+{
+  "version": "3.6.0",
+  "javascriptSyntaxFiles": 70,
+  "generatedDataMatchesJson": true,
+  "assetHashesVerified": 22,
+  "browserScenarioCounts": [
+    14,
+    21,
+    31,
+    5,
+    4
+  ],
+  "nodeCheckCounts": [
+    282,
+    26,
+    5,
+    14
+  ],
+  "baselineMatches": 30,
+  "releaseMatches": 30,
+  "nativeWindowsTested": false,
+  "targetGpuFpsMeasured": false,
+  "internalScreenshotsIncluded": false
+}

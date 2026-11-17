@@ -1,0 +1,4087 @@
+{
+  "mode": "10 AI-controlled heroes; presentation disabled; no stat cheats",
+  "count": 30,
+  "errors": [],
+  "results": [
+    {
+      "index": 0,
+      "seed": 100,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "seed": 101,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "seed": 102,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "seed": 103,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "seed": 104,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "seed": 105,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "seed": 106,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "seed": 107,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "seed": 108,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "seed": 109,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "seed": 110,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "seed": 111,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "seed": 112,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "seed": 113,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "seed": 114,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "seed": 115,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "seed": 116,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "seed": 117,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "seed": 118,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "seed": 119,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "seed": 120,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "seed": 121,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "seed": 122,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "seed": 123,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "seed": 124,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "seed": 125,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "seed": 126,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "seed": 127,
+      "hero": "striker",
+      "time": 358.70000000006974,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4563,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            3508,
+            5000
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3391,
+            4647
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 358.70000000006974,
+          "cores": [
+            0,
+            4563
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "seed": 128,
+      "hero": "bulwark",
+      "time": 221.36666666665667,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 4895,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            917,
+            5000
+          ],
+          "level": 11,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 221.36666666665667,
+          "cores": [
+            0,
+            4895
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "seed": 129,
+      "hero": "flatline",
+      "time": 596.6000000001147,
+      "status": "finished",
+      "title": "DEFEAT",
+      "cores": [
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "blue",
+          "x": 32,
+          "y": 0,
+          "z": 80,
+          "hp": 0,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        },
+        {
+          "type": "nexus",
+          "id": "",
+          "faction": "red",
+          "x": 128,
+          "y": 0,
+          "z": 80,
+          "hp": 1942,
+          "maxHp": 5000,
+          "level": 0,
+          "isDead": false,
+          "kills": 0,
+          "deaths": 0
+        }
+      ],
+      "camps": [
+        {
+          "x": 80,
+          "z": 105,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        },
+        {
+          "x": 80,
+          "z": 55,
+          "owner": "neutral",
+          "respawn": 0,
+          "guards": 2
+        }
+      ],
+      "samples": [
+        {
+          "time": 119.99999999999575,
+          "cores": [
+            4273,
+            4995
+          ],
+          "level": 12,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 239.99999999998894,
+          "cores": [
+            3755,
+            4845
+          ],
+          "level": 14,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 360.00000000007077,
+          "cores": [
+            3562,
+            2022
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 480.00000000016627,
+          "cores": [
+            2325,
+            1982
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        },
+        {
+          "time": 596.6000000001147,
+          "cores": [
+            0,
+            1942
+          ],
+          "level": 15,
+          "camps": [
+            {
+              "x": 80,
+              "z": 105,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            },
+            {
+              "x": 80,
+              "z": 55,
+              "owner": "neutral",
+              "respawn": 0,
+              "guards": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

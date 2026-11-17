@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFile}from'node:fs/promises';
+import {Loadout}from'../game/js/systems/Loadout.js';
+import {applyDamage}from'../game/js/combat/Damage.js';
+import {Buffs}from'../game/js/combat/Buffs.js';
+import {CONTROLS}from'../game/js/config.js';
+const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))};
+let checks=0;const check=(fn)=>{fn();checks++;};
+const data=JSON.parse(await readFile(new URL('../data/equipment.json',import.meta.url),'utf8'));
+check(()=>assert.deepEqual(Loadout.catalog,data));check(()=>assert.equal(data.items.length,36));check(()=>assert.equal(new Set(data.items.map(i=>i.id)).size,36));check(()=>assert.deepEqual(data.tiers.map(t=>t.id),[...'ABCDEF']));check(()=>assert.deepEqual(data.tiers.map(t=>t.level),[1,3,6,9,12,15]));
+function hero(role='fighter'){const stats={maxHp:500,armor:10,attackDamage:50,attackSpeed:1,moveSpeed:6,manaMax:200,manaRegen:4,hpRegen:2};return{stats,level:1,hp:300,maxHp:500,mana:100,maxMana:200,role,isDead:false,isBot:false};}
+for(const item of data.items){const h=hero();h.level=15;const plan=Loadout.defaultPlan();plan[item.tier]=[item.id,...Loadout.tierItems(item.tier).filter(i=>i.id!==item.id).slice(0,2).map(i=>i.id)];Loadout.prepare(h,plan);const before={...h.stats},missing=h.maxHp-h.hp;check(()=>assert(Loadout.equip(h,item.tier,item.id)));for(const[k,v]of Object.entries(item.effects.stats))check(()=>assert.equal(h.stats[k],before[k]+v));check(()=>assert.equal(h.maxHp-h.hp,missing));const result={...h.stats};check(()=>assert(!Loadout.equip(h,item.tier,item.id)));check(()=>assert.deepEqual(h.stats,result));Loadout.prepare(h,plan);check(()=>assert(!Loadout.equip(h,item.tier,item.id)));}
+const h=hero();Loadout.prepare(h,Loadout.defaultPlan());check(()=>assert(!Loadout.equip(h,'B',h._equipmentPlan.B[0])));check(()=>assert(!Loadout.equip(h,'A','a_armor')));check(()=>assert(!Loadout.equip(h,'A',h._equipmentPlan.B[0])));h.isDead=true;check(()=>assert(!Loadout.equip(h,'A',h._equipmentPlan.A[0])));h.isDead=false;check(()=>assert(Loadout.equip(h,'A',h._equipmentPlan.A[0])));check(()=>assert.equal(Loadout.nextOffer(h),null));h.level=3;check(()=>assert.equal(Loadout.nextOffer(h).id,'B'));check(()=>assert.equal(Loadout.snapshot(h).length,6));
+for(const role of ['fighter','ranger','tank','assassin','woodsman']){const bot=hero(role);bot.isBot=true;bot.level=15;Loadout.prepare(bot,Loadout.defaultPlan(role==='tank'?1:role==='woodsman'?2:0));Loadout.activateForLevel(bot,15);check(()=>assert.equal(Object.keys(bot._equipment).length,6));const stats={...bot.stats};Loadout.activateForLevel(bot,15);check(()=>assert.deepEqual(bot.stats,stats));}
+const valid=Loadout.normalize({A:['bad','bad','a_damage']});check(()=>assert(Loadout.validPlan(valid)));check(()=>assert(!Loadout.validPlan({A:['a_damage','a_damage','a_damage']})));const saved=Loadout.loadPresets();saved.active=2;saved.presets[2].plan=valid;Loadout.savePresets(saved);check(()=>assert.deepEqual(Loadout.loadSelected(),valid));storage.set('ashveil_tier_loadouts_v1','corrupt');check(()=>assert(Loadout.validPlan(Loadout.loadSelected())));
+const source={faction:'blue',position:{y:0}},target={faction:'red',hp:100,maxHp:100,position:{y:0},stats:{armor:0},shield:{amount:0}};
+check(()=>assert.equal(applyDamage(target,20,{...source,faction:'red'}),0));check(()=>assert.equal(target.hp,100));target.shield.amount=10;check(()=>assert.equal(applyDamage(target,25,source),15));check(()=>assert.equal(target.hp,85));target.hp=100;
+const buffs=new Buffs();buffs.apply(target,{type:'burn',dps:10,duration:3,source});for(let i=0;i<180;i++)buffs.update(1/60,(e,n,type,s)=>applyDamage(e,n,s,{dot:true}));check(()=>assert(Math.abs(target.hp-70)<.00001));check(()=>assert.equal(target.lastAttacker,source));
+check(()=>assert.equal(CONTROLS.keySkill2,'KeyE'));check(()=>assert.equal(CONTROLS.keySkill3,'Space'));check(()=>assert.equal(CONTROLS.keyUltimate,'KeyR'));
+console.log('PASS',checks,'checks: 36 modules, all six tiers, duplicate/death/level guards, bot parity, persistence, combat integration and source controls.');

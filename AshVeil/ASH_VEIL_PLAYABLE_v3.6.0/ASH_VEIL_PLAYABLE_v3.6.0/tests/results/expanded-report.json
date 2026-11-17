@@ -1,0 +1,76 @@
+{
+  "passed": 21,
+  "passes": [
+    "All eight local model portraits load without remote dependencies",
+    "Skeletal model, 24 clips and hand-attached weapon are active in the real match",
+    "All 120 talents change an actual combat property and cannot apply twice to one tier",
+    "Combat integration: flight",
+    "Combat integration: heal",
+    "Combat integration: grenade",
+    "Combat integration: dashWall",
+    "Combat integration: buff",
+    "Combat integration: reflect",
+    "Combat integration: charges",
+    "Combat integration: evadeSpell",
+    "Combat integration: groundBurn",
+    "Combat integration: autoShield",
+    "Combat integration: retreat",
+    "Combat integration: stun",
+    "Combat integration: tower",
+    "Escape really pauses simulation; quality and audio settings are applied and saved",
+    "Health pickup restores real HP and energy then enters its respawn cooldown",
+    "Capturing a neutral camp spawns exactly three allied reinforcements and starts its reset timer",
+    "Two-minute 5v5 simulation stays finite and drones advance past friendly towers",
+    "New assets and mechanics produce no JS, HTTP or duplicate Three errors"
+  ],
+  "models": {
+    "skinned": 9,
+    "clips": 24,
+    "weapon": true,
+    "loaded": 7
+  },
+  "talents": {
+    "total": 120,
+    "bad": []
+  },
+  "mechanics": {
+    "flight": true,
+    "heal": true,
+    "grenade": true,
+    "dashWall": true,
+    "buff": true,
+    "reflect": true,
+    "charges": true,
+    "evadeSpell": true,
+    "groundBurn": true,
+    "autoShield": true,
+    "retreat": true,
+    "stun": true,
+    "tower": true
+  },
+  "pickup": {
+    "hp": 189.32333333333332,
+    "mana": 59.483333333333334,
+    "spent": true
+  },
+  "capture": {
+    "owner": "blue",
+    "first": 3,
+    "second": 3,
+    "timer": 89.98333333333333
+  },
+  "simulation": {
+    "time": 120.08333333333333,
+    "finite": true,
+    "advanced": 1,
+    "probePosition": [
+      127.70551876806556,
+      0,
+      79.99280635862334
+    ],
+    "units": 43
+  },
+  "errors": [],
+  "bad": [],
+  "warnings": []
+}

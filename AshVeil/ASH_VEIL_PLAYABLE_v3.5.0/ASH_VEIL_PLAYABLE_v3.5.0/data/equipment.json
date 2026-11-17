@@ -1,0 +1,526 @@
+{
+  "version": 1,
+  "choicesPerTier": 3,
+  "tiers": [
+    {
+      "id": "A",
+      "level": 1,
+      "name": "Базовое оснащение"
+    },
+    {
+      "id": "B",
+      "level": 3,
+      "name": "Боевая подготовка"
+    },
+    {
+      "id": "C",
+      "level": 6,
+      "name": "Специализация"
+    },
+    {
+      "id": "D",
+      "level": 9,
+      "name": "Штурмовой комплект"
+    },
+    {
+      "id": "E",
+      "level": 12,
+      "name": "Превосходство"
+    },
+    {
+      "id": "F",
+      "level": 15,
+      "name": "Финальный протокол"
+    }
+  ],
+  "items": [
+    {
+      "id": "a_armor",
+      "tier": "A",
+      "name": "Керамические пластины",
+      "category": "armor",
+      "description": "+65 здоровье · +4 броня",
+      "effects": {
+        "stats": {
+          "maxHp": 65,
+          "armor": 4
+        }
+      }
+    },
+    {
+      "id": "a_mobility",
+      "tier": "A",
+      "name": "Лёгкий привод",
+      "category": "mobility",
+      "description": "+0.22 скорость · +0.045 атак/с",
+      "effects": {
+        "stats": {
+          "moveSpeed": 0.22,
+          "attackSpeed": 0.045
+        }
+      }
+    },
+    {
+      "id": "a_damage",
+      "tier": "A",
+      "name": "Стандартный усилитель",
+      "category": "damage",
+      "description": "+6 урон атаки",
+      "effects": {
+        "stats": {
+          "attackDamage": 6
+        }
+      }
+    },
+    {
+      "id": "a_attackspeed",
+      "tier": "A",
+      "name": "Оптический затвор",
+      "category": "attackSpeed",
+      "description": "+0.1 атак/с · +2 урон атаки",
+      "effects": {
+        "stats": {
+          "attackSpeed": 0.1,
+          "attackDamage": 2
+        }
+      }
+    },
+    {
+      "id": "a_mana",
+      "tier": "A",
+      "name": "Полевой аккумулятор",
+      "category": "mana",
+      "description": "+35 энергия · +1.0 энергии/с",
+      "effects": {
+        "stats": {
+          "manaMax": 35,
+          "manaRegen": 1.0
+        }
+      }
+    },
+    {
+      "id": "a_health",
+      "tier": "A",
+      "name": "Комплект выживания",
+      "category": "health",
+      "description": "+36 здоровье · +1.0 HP/с",
+      "effects": {
+        "stats": {
+          "maxHp": 36,
+          "hpRegen": 1.0
+        }
+      }
+    },
+    {
+      "id": "b_armor",
+      "tier": "B",
+      "name": "Композитный каркас",
+      "category": "armor",
+      "description": "+85 здоровье · +6 броня",
+      "effects": {
+        "stats": {
+          "maxHp": 85,
+          "armor": 6
+        }
+      }
+    },
+    {
+      "id": "b_mobility",
+      "tier": "B",
+      "name": "Маршевый привод",
+      "category": "mobility",
+      "description": "+0.28 скорость · +0.063 атак/с",
+      "effects": {
+        "stats": {
+          "moveSpeed": 0.28,
+          "attackSpeed": 0.063
+        }
+      }
+    },
+    {
+      "id": "b_damage",
+      "tier": "B",
+      "name": "Разгонный усилитель",
+      "category": "damage",
+      "description": "+8 урон атаки",
+      "effects": {
+        "stats": {
+          "attackDamage": 8
+        }
+      }
+    },
+    {
+      "id": "b_attackspeed",
+      "tier": "B",
+      "name": "Тактический затвор",
+      "category": "attackSpeed",
+      "description": "+0.14 атак/с · +3 урон атаки",
+      "effects": {
+        "stats": {
+          "attackSpeed": 0.14,
+          "attackDamage": 3
+        }
+      }
+    },
+    {
+      "id": "b_mana",
+      "tier": "B",
+      "name": "Энергоконтур",
+      "category": "mana",
+      "description": "+50 энергия · +1.55 энергии/с",
+      "effects": {
+        "stats": {
+          "manaMax": 50,
+          "manaRegen": 1.55
+        }
+      }
+    },
+    {
+      "id": "b_health",
+      "tier": "B",
+      "name": "Медицинский комплект",
+      "category": "health",
+      "description": "+47 здоровье · +1.4 HP/с",
+      "effects": {
+        "stats": {
+          "maxHp": 47,
+          "hpRegen": 1.4
+        }
+      }
+    },
+    {
+      "id": "c_armor",
+      "tier": "C",
+      "name": "Реактивная броня",
+      "category": "armor",
+      "description": "+110 здоровье · +8 броня",
+      "effects": {
+        "stats": {
+          "maxHp": 110,
+          "armor": 8
+        }
+      }
+    },
+    {
+      "id": "c_mobility",
+      "tier": "C",
+      "name": "Векторный привод",
+      "category": "mobility",
+      "description": "+0.34 скорость · +0.081 атак/с",
+      "effects": {
+        "stats": {
+          "moveSpeed": 0.34,
+          "attackSpeed": 0.081
+        }
+      }
+    },
+    {
+      "id": "c_damage",
+      "tier": "C",
+      "name": "Импульсный усилитель",
+      "category": "damage",
+      "description": "+11 урон атаки",
+      "effects": {
+        "stats": {
+          "attackDamage": 11
+        }
+      }
+    },
+    {
+      "id": "c_attackspeed",
+      "tier": "C",
+      "name": "Стабилизатор огня",
+      "category": "attackSpeed",
+      "description": "+0.18 атак/с · +4 урон атаки",
+      "effects": {
+        "stats": {
+          "attackSpeed": 0.18,
+          "attackDamage": 4
+        }
+      }
+    },
+    {
+      "id": "c_mana",
+      "tier": "C",
+      "name": "Квантовый конденсатор",
+      "category": "mana",
+      "description": "+65 энергия · +2.1 энергии/с",
+      "effects": {
+        "stats": {
+          "manaMax": 65,
+          "manaRegen": 2.1
+        }
+      }
+    },
+    {
+      "id": "c_health",
+      "tier": "C",
+      "name": "Ремонтный дрон",
+      "category": "health",
+      "description": "+61 здоровье · +1.8 HP/с",
+      "effects": {
+        "stats": {
+          "maxHp": 61,
+          "hpRegen": 1.8
+        }
+      }
+    },
+    {
+      "id": "d_armor",
+      "tier": "D",
+      "name": "Штурмовой каркас",
+      "category": "armor",
+      "description": "+140 здоровье · +10 броня",
+      "effects": {
+        "stats": {
+          "maxHp": 140,
+          "armor": 10
+        }
+      }
+    },
+    {
+      "id": "d_mobility",
+      "tier": "D",
+      "name": "Фазовый привод",
+      "category": "mobility",
+      "description": "+0.4 скорость · +0.099 атак/с",
+      "effects": {
+        "stats": {
+          "moveSpeed": 0.4,
+          "attackSpeed": 0.099
+        }
+      }
+    },
+    {
+      "id": "d_damage",
+      "tier": "D",
+      "name": "Пробойник",
+      "category": "damage",
+      "description": "+14 урон атаки",
+      "effects": {
+        "stats": {
+          "attackDamage": 14
+        }
+      }
+    },
+    {
+      "id": "d_attackspeed",
+      "tier": "D",
+      "name": "Блок наведения",
+      "category": "attackSpeed",
+      "description": "+0.22 атак/с · +5 урон атаки",
+      "effects": {
+        "stats": {
+          "attackSpeed": 0.22,
+          "attackDamage": 5
+        }
+      }
+    },
+    {
+      "id": "d_mana",
+      "tier": "D",
+      "name": "Резервный реактор",
+      "category": "mana",
+      "description": "+80 энергия · +2.65 энергии/с",
+      "effects": {
+        "stats": {
+          "manaMax": 80,
+          "manaRegen": 2.65
+        }
+      }
+    },
+    {
+      "id": "d_health",
+      "tier": "D",
+      "name": "Аварийный комплект",
+      "category": "health",
+      "description": "+77 здоровье · +2.2 HP/с",
+      "effects": {
+        "stats": {
+          "maxHp": 77,
+          "hpRegen": 2.2
+        }
+      }
+    },
+    {
+      "id": "e_armor",
+      "tier": "E",
+      "name": "Крепость",
+      "category": "armor",
+      "description": "+175 здоровье · +13 броня",
+      "effects": {
+        "stats": {
+          "maxHp": 175,
+          "armor": 13
+        }
+      }
+    },
+    {
+      "id": "e_mobility",
+      "tier": "E",
+      "name": "Призрачный привод",
+      "category": "mobility",
+      "description": "+0.46 скорость · +0.117 атак/с",
+      "effects": {
+        "stats": {
+          "moveSpeed": 0.46,
+          "attackSpeed": 0.117
+        }
+      }
+    },
+    {
+      "id": "e_damage",
+      "tier": "E",
+      "name": "Гравиусилитель",
+      "category": "damage",
+      "description": "+18 урон атаки",
+      "effects": {
+        "stats": {
+          "attackDamage": 18
+        }
+      }
+    },
+    {
+      "id": "e_attackspeed",
+      "tier": "E",
+      "name": "Боевой процессор",
+      "category": "attackSpeed",
+      "description": "+0.26 атак/с · +6 урон атаки",
+      "effects": {
+        "stats": {
+          "attackSpeed": 0.26,
+          "attackDamage": 6
+        }
+      }
+    },
+    {
+      "id": "e_mana",
+      "tier": "E",
+      "name": "Накопитель разлома",
+      "category": "mana",
+      "description": "+100 энергия · +3.2 энергии/с",
+      "effects": {
+        "stats": {
+          "manaMax": 100,
+          "manaRegen": 3.2
+        }
+      }
+    },
+    {
+      "id": "e_health",
+      "tier": "E",
+      "name": "Система восстановления",
+      "category": "health",
+      "description": "+96 здоровье · +2.6 HP/с",
+      "effects": {
+        "stats": {
+          "maxHp": 96,
+          "hpRegen": 2.6
+        }
+      }
+    },
+    {
+      "id": "f_armor",
+      "tier": "F",
+      "name": "Бастион",
+      "category": "armor",
+      "description": "+220 здоровье · +16 броня",
+      "effects": {
+        "stats": {
+          "maxHp": 220,
+          "armor": 16
+        }
+      }
+    },
+    {
+      "id": "f_mobility",
+      "tier": "F",
+      "name": "Последний манёвр",
+      "category": "mobility",
+      "description": "+0.55 скорость · +0.144 атак/с",
+      "effects": {
+        "stats": {
+          "moveSpeed": 0.55,
+          "attackSpeed": 0.144
+        }
+      }
+    },
+    {
+      "id": "f_damage",
+      "tier": "F",
+      "name": "Сокрушитель",
+      "category": "damage",
+      "description": "+23 урон атаки",
+      "effects": {
+        "stats": {
+          "attackDamage": 23
+        }
+      }
+    },
+    {
+      "id": "f_attackspeed",
+      "tier": "F",
+      "name": "Огневой шторм",
+      "category": "attackSpeed",
+      "description": "+0.32 атак/с · +8 урон атаки",
+      "effects": {
+        "stats": {
+          "attackSpeed": 0.32,
+          "attackDamage": 8
+        }
+      }
+    },
+    {
+      "id": "f_mana",
+      "tier": "F",
+      "name": "Сердце разлома",
+      "category": "mana",
+      "description": "+125 энергия · +3.75 энергии/с",
+      "effects": {
+        "stats": {
+          "manaMax": 125,
+          "manaRegen": 3.75
+        }
+      }
+    },
+    {
+      "id": "f_health",
+      "tier": "F",
+      "name": "Второе дыхание",
+      "category": "health",
+      "description": "+121 здоровье · +3.0 HP/с",
+      "effects": {
+        "stats": {
+          "maxHp": 121,
+          "hpRegen": 3.0
+        }
+      }
+    }
+  ],
+  "presets": [
+    {
+      "name": "Штурм",
+      "categories": [
+        "damage",
+        "attackSpeed",
+        "mobility"
+      ]
+    },
+    {
+      "name": "Оборона",
+      "categories": [
+        "armor",
+        "health",
+        "damage"
+      ]
+    },
+    {
+      "name": "Тактика",
+      "categories": [
+        "mana",
+        "mobility",
+        "health"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "kael",
+  "name": "Каэль «Серый Волк»",
+  "role": "fighter",
+  "lore": "Охотник на чудовищ, выдернутый в разлом из своего мира. Сталь — для людей, серебро — для нечисти.",
+  "portrait": "assets/portraits/kael.webp",
+  "stats": {
+    "maxHp": 620,
+    "hpRegen": 3.5,
+    "attackDamage": 48,
+    "attackSpeed": 1.15,
+    "attackRange": 1.7,
+    "moveSpeed": 6,
+    "armor": 12,
+    "magicResist": 8,
+    "manaMax": 240,
+    "manaRegen": 4
+  },
+  "abilities": {
+    "passive": {
+      "id": "witcher_reflexes",
+      "name": "Ведьмачьи рефлексы",
+      "description": "Раз в 8 секунд автоматически уклоняется от следующей атаки.",
+      "template": "passive_timer",
+      "params": {
+        "cooldown": 8,
+        "effect": "evade"
+      }
+    },
+    "lmb": {
+      "id": "slash",
+      "name": "Взмах",
+      "description": "Атака мечом по дуге.",
+      "template": "arc",
+      "params": {
+        "arcDeg": 70,
+        "range": 1.7,
+        "damageMult": 1
+      }
+    },
+    "rmb": {
+      "id": "igni",
+      "name": "Игни",
+      "description": "Конус огня, поджигает врагов.",
+      "template": "cone",
+      "params": {
+        "range": 5,
+        "arcDeg": 45,
+        "damage": 90,
+        "burnDps": 20,
+        "burnDur": 3,
+        "cooldown": 8,
+        "manaCost": 40
+      }
+    },
+    "q": {
+      "id": "quen",
+      "name": "Квен",
+      "description": "Щит, поглощающий урон.",
+      "template": "shield",
+      "params": {
+        "shieldAmount": 120,
+        "duration": 4,
+        "cooldown": 14,
+        "manaCost": 50
+      }
+    },
+    "e": {
+      "id": "sword_swap",
+      "name": "Смена меча",
+      "description": "Переключение между стальным и серебряным мечом.",
+      "template": "toggle",
+      "params": {
+        "steelBonusVs": "humanoid",
+        "silverBonusVs": "monster",
+        "bonusMult": 1.2,
+        "cooldown": 1,
+        "manaCost": 0
+      }
+    },
+    "f": {
+      "id": "aard",
+      "name": "Аард",
+      "description": "Телекинетический конус: отбрасывает и оглушает.",
+      "template": "cone",
+      "params": {
+        "range": 6,
+        "arcDeg": 60,
+        "damage": 150,
+        "knockback": 40,
+        "stunDur": 0.5,
+        "cooldown": 60,
+        "manaCost": 100,
+        "unlockLevel": 6
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      {
+        "id": "igni_longer",
+        "name": "Долгое пламя",
+        "description": "Игни горит на 2 сек дольше.",
+        "params": {
+          "burnDurBonus": 2
+        }
+      },
+      {
+        "id": "slash_wide",
+        "name": "Широкий взмах",
+        "description": "Дуга Взмаха +20°.",
+        "params": {
+          "arcDegBonus": 20
+        }
+      },
+      {
+        "id": "quen_strong",
+        "name": "Крепкий Квен",
+        "description": "Щит Квена +40 единиц.",
+        "params": {
+          "shieldBonus": 40
+        }
+      }
+    ],
+    "6": [
+      {
+        "id": "reflexes_fast",
+        "name": "Обострённые чувства",
+        "description": "Уклонение пассива каждые 6 сек вместо 8.",
+        "params": {
+          "passiveCd": 6
+        }
+      },
+      {
+        "id": "aard_wide",
+        "name": "Широкий Аард",
+        "description": "Дуга Аарда +20°.",
+        "params": {
+          "aardArcBonus": 20
+        }
+      },
+      {
+        "id": "igni_hot",
+        "name": "Жаркое пламя",
+        "description": "Урон Игни +30%.",
+        "params": {
+          "igniDamageMult": 1.3
+        }
+      }
+    ],
+    "9": [
+      {
+        "id": "silver_master",
+        "name": "Серебряный мастер",
+        "description": "Смена меча даёт +30% бонуса вместо +20%.",
+        "params": {
+          "bonusMult": 1.3
+        }
+      },
+      {
+        "id": "quen_reflect",
+        "name": "Отражающий Квен",
+        "description": "Квен отражает 20% поглощённого урона обратно.",
+        "params": {
+          "reflectPct": 0.2
+        }
+      },
+      {
+        "id": "passive_double",
+        "name": "Двойное уклонение",
+        "description": "Пассив накапливает 2 заряда уклонения.",
+        "params": {
+          "passiveCharges": 2
+        }
+      }
+    ],
+    "12": [
+      {
+        "id": "igni_trail",
+        "name": "Огненный след",
+        "description": "Игни оставляет горящий след на земле на 3 сек.",
+        "params": {
+          "groundBurn": true,
+          "groundDur": 3
+        }
+      },
+      {
+        "id": "aard_stun_long",
+        "name": "Оглушающий Аард",
+        "description": "Оглушение Аарда 1.0 сек вместо 0.5.",
+        "params": {
+          "stunDur": 1
+        }
+      },
+      {
+        "id": "quen_heal",
+        "name": "Исцеляющий Квен",
+        "description": "Квен восстанавливает 60 HP при активации.",
+        "params": {
+          "healOnCast": 60
+        }
+      }
+    ],
+    "15": [
+      {
+        "id": "aard_free",
+        "name": "Мастер Аарда",
+        "description": "Аард не требует маны и КД −20 сек.",
+        "params": {
+          "manaCost": 0,
+          "cooldownBonus": -20
+        }
+      },
+      {
+        "id": "witcher_master",
+        "name": "Ведьмак-мастер",
+        "description": "Пассив уклонения блокирует ещё и заклинания.",
+        "params": {
+          "evadeSpells": true
+        }
+      },
+      {
+        "id": "sword_storm",
+        "name": "Мечевой шторм",
+        "description": "Взмах бьёт дважды подряд.",
+        "params": {
+          "doubleSlash": true
+        }
+      }
+    ]
+  },
+  "skins": [
+    {
+      "id": "default",
+      "name": "Серый Волк",
+      "rarity": "common"
+    }
+  ]
+}

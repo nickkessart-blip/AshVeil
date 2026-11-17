@@ -1,0 +1,10 @@
+{
+  "passed": 4,
+  "passes": [
+    "Menu shell is visible before Three.js executes",
+    "Hero data and profile work while model loading is held",
+    "Asset completion enables start and removes the loading status",
+    "Prepared menu enters the real training match"
+  ],
+  "errors": []
+}

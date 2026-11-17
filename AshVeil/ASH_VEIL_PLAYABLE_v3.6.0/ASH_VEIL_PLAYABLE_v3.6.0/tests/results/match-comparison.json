@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "count": 30,
+    "medianSeconds": 358.7,
+    "minSeconds": 221.37,
+    "maxSeconds": 596.6,
+    "finished": 30,
+    "errors": 0,
+    "campCaptures": "не собиралось",
+    "bossKills": "не собиралось",
+    "towerKills": "не собиралось",
+    "contactMedianSeconds": null,
+    "blueLevel6MedianSeconds": null,
+    "heroes": {
+      "striker": {
+        "count": 10,
+        "blueWins": 0,
+        "draws": 0,
+        "medianSeconds": 358.7
+      },
+      "bulwark": {
+        "count": 10,
+        "blueWins": 0,
+        "draws": 0,
+        "medianSeconds": 221.37
+      },
+      "flatline": {
+        "count": 10,
+        "blueWins": 0,
+        "draws": 0,
+        "medianSeconds": 596.6
+      }
+    },
+    "telemetryAvailable": false
+  },
+  "release": {
+    "count": 30,
+    "medianSeconds": 647.5,
+    "minSeconds": 637.77,
+    "maxSeconds": 862.03,
+    "finished": 30,
+    "errors": 0,
+    "campCaptures": 360,
+    "bossKills": 70,
+    "towerKills": 340,
+    "contactMedianSeconds": 7.2,
+    "blueLevel6MedianSeconds": 66.4,
+    "heroes": {
+      "striker": {
+        "count": 10,
+        "blueWins": 10,
+        "draws": 0,
+        "medianSeconds": 637.77
+      },
+      "bulwark": {
+        "count": 10,
+        "blueWins": 0,
+        "draws": 0,
+        "medianSeconds": 647.5
+      },
+      "flatline": {
+        "count": 10,
+        "blueWins": 0,
+        "draws": 0,
+        "medianSeconds": 862.03
+      }
+    },
+    "telemetryAvailable": true
+  },
+  "method": "10 AI-controlled heroes; native stats; seeds 100-129; presentation disabled; first module/talent; role/seed repeats are not independent human tactics"
+}

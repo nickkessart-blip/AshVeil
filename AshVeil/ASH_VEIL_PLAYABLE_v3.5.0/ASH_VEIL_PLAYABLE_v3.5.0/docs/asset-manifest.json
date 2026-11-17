@@ -1,0 +1,115 @@
+{
+  "version": "3.5.0",
+  "assets": [
+    {
+      "path": "game/assets/audio/ash-drift.ogg",
+      "bytes": 228914,
+      "sha256": "ca9f405c30eca17e58e2cfc84b5db5cb95a577924df6f6e848270ce60ec8dc38"
+    },
+    {
+      "path": "game/assets/models/Textures/colormap.png",
+      "bytes": 10223,
+      "sha256": "4d0867c3c3c8c539106f91fbc0987d0e1b7d2811362d1daed593169c7d3b0fdc"
+    },
+    {
+      "path": "game/assets/models/blaster-a.glb",
+      "bytes": 44992,
+      "sha256": "d6d6fe0ec5baf21d7717449220799d45b95d2d663ace7b22612b255dc1a8b308"
+    },
+    {
+      "path": "game/assets/models/blaster-e.glb",
+      "bytes": 75444,
+      "sha256": "df3e35c9286d7bfe8bde2ff7231ef40ff89b1e7caa52fbf80ea685cb601de3ca"
+    },
+    {
+      "path": "game/assets/models/blaster-j.glb",
+      "bytes": 50632,
+      "sha256": "d0d077820b8b840e0f41947dcb4d05960d94ede7431ae3c5e137847771a2f6a1"
+    },
+    {
+      "path": "game/assets/models/blaster-r.glb",
+      "bytes": 48920,
+      "sha256": "ab0b5f51ecff405238727626d558414750a9946d5e255cd1dc8bf81eebe1f1e2"
+    },
+    {
+      "path": "game/assets/models/crate-small.glb",
+      "bytes": 59020,
+      "sha256": "00ed47c02a5016c11ce5ea0bd54888d120f3a112c5eab79dc4bd4ab878ceb805"
+    },
+    {
+      "path": "game/assets/models/grenade-a.glb",
+      "bytes": 19280,
+      "sha256": "8b67f9500005efee816f3fe72eb00bcded0282f7a9916f4436bf923877d8a89f"
+    },
+    {
+      "path": "game/assets/models/scifi-female.glb",
+      "bytes": 1681600,
+      "sha256": "6f8680e5c9afe2c23a30ca093a97601e2a08715f7fe13ab1bb94600031687092"
+    },
+    {
+      "path": "game/assets/models/soldier-female.glb",
+      "bytes": 1703996,
+      "sha256": "8df8a98f513dd2236789992f575dbab9552a724e6dd9ce9d2e061690eccfa439"
+    },
+    {
+      "path": "game/assets/models/swat.glb",
+      "bytes": 1560900,
+      "sha256": "a835107bac833eb916c494e10997ae1709e85957ea6f6c59ace3c9a66f6d1fec"
+    },
+    {
+      "path": "game/assets/portraits/atlas.webp",
+      "bytes": 3986,
+      "sha256": "a9e9dd16c625108874c4f097991c73d40d7f27c1987fe1136e104926947e03e9"
+    },
+    {
+      "path": "game/assets/portraits/bulwark.webp",
+      "bytes": 4104,
+      "sha256": "0a7ef9eeb5e09a3572cf6257383b6d9bcc57a0ecebaa44304e7f0dbb6c8092bd"
+    },
+    {
+      "path": "game/assets/portraits/flatline.webp",
+      "bytes": 4146,
+      "sha256": "a0ed346a574102119111e14a5721065c81a576bbd7c09a6bbd3b2be0d322d849"
+    },
+    {
+      "path": "game/assets/portraits/kael.webp",
+      "bytes": 3458,
+      "sha256": "227deef76d20d6e42357bcb7562a7667f86e7d19331d89168cf0186eee341a37"
+    },
+    {
+      "path": "game/assets/portraits/kenta.webp",
+      "bytes": 3036,
+      "sha256": "08cb12b0f49c81b616e2ef328e75f9e2d10b4d7d5512229f7c72f015fc05c651"
+    },
+    {
+      "path": "game/assets/portraits/rin.webp",
+      "bytes": 4300,
+      "sha256": "ee54f57b6e523ce2e2a0b1469e33953a463674199d0aa97f081cd2760b576795"
+    },
+    {
+      "path": "game/assets/portraits/striker.webp",
+      "bytes": 4780,
+      "sha256": "a258023efd7f80a6c166809203a3205fb2ccdec48f75dd1377e7e932c5a8017c"
+    },
+    {
+      "path": "game/assets/portraits/weaver.webp",
+      "bytes": 4498,
+      "sha256": "3a6c38020a76cd717dee943c4c1b4951298d8b0b07233efe32be24c0a9f99a56"
+    },
+    {
+      "path": "game/assets/ui/abilities.svg",
+      "bytes": 2127,
+      "sha256": "e26944fed30e5569b27f51d05ce3899678cf859688f856f14c7fd71988dc0609"
+    },
+    {
+      "path": "game/assets/ui/equipment.svg",
+      "bytes": 1467,
+      "sha256": "09db8e7469b00f1da382b2ddd8c6b1b35c66c60ef15944a47c8146de543d7f69"
+    },
+    {
+      "path": "game/assets/ui/favicon.svg",
+      "bytes": 218,
+      "sha256": "68321ca1e2c724205c530f7dcaa80111f6212c1370a8945fbb7dbef667a8f4fa"
+    }
+  ]
+}

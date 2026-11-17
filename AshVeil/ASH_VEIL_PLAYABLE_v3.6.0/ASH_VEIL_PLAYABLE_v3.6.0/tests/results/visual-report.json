@@ -1,0 +1,59 @@
+{
+  "passed": 5,
+  "passes": [
+    "City cutaway shaders compile",
+    "Tank and medic have different physical silhouettes",
+    "Resolution and frame limit are independent; HUD scale persists",
+    "New siege site renders at the data-defined position",
+    "HUD renders at 1280x720 and 1366x768 without page overflow"
+  ],
+  "errors": [],
+  "probe": {
+    "calls": 101,
+    "triangles": 65676,
+    "programs": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "position": [
+      53,
+      0.2199999988079071,
+      65
+    ]
+  },
+  "sizes": {
+    "striker": [
+      0.6656551861370148,
+      1.9000000000000001,
+      1.247071835088617
+    ],
+    "bulwark": [
+      1.4395999941825868,
+      2.0900000000000003,
+      1.43966805862463
+    ],
+    "flatline": [
+      0.6140324285390624,
+      1.976,
+      1.6586369329041464
+    ]
+  },
+  "settings": {
+    "q": "medium",
+    "fps": 60,
+    "scale": "1.1"
+  }
+}

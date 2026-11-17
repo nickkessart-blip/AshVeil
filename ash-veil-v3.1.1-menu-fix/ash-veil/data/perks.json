@@ -1,0 +1,16 @@
+{
+  "perks": [
+    { "id": "vigor", "name": "Живучесть", "description": "+80 к максимуму HP.", "effects": { "stats": { "maxHp": 80 } } },
+    { "id": "steel_skin", "name": "Стальная кожа", "description": "+5 брони.", "effects": { "stats": { "armor": 5 } } },
+    { "id": "mana_spring", "name": "Мана-родник", "description": "+50 к максимуму маны.", "effects": { "stats": { "manaMax": 50 } } },
+    { "id": "mana_flow", "name": "Поток маны", "description": "+1.5 регена маны в секунду.", "effects": { "stats": { "manaRegen": 1.5 } } },
+    { "id": "regeneration", "name": "Регенерация", "description": "+1.5 HP в секунду.", "effects": { "stats": { "hpRegen": 1.5 } } },
+    { "id": "sharpness", "name": "Острота", "description": "+6 к урону атаки.", "effects": { "stats": { "attackDamage": 6 } } },
+    { "id": "swift", "name": "Быстрота", "description": "+0.1 к скорости атаки.", "effects": { "stats": { "attackSpeed": 0.1 } } },
+    { "id": "fleet", "name": "Скороход", "description": "+0.5 к скорости движения.", "effects": { "stats": { "moveSpeed": 0.5 } } },
+    { "id": "ward", "name": "Оберег", "description": "+3 к сопротивлению магии.", "effects": { "stats": { "magicResist": 3 } } },
+    { "id": "endurance", "name": "Выносливость", "description": "+40 HP и +3 брони.", "effects": { "stats": { "maxHp": 40, "armor": 3 } } },
+    { "id": "arcanist", "name": "Арканист", "description": "+30 маны и +1.0 регена маны.", "effects": { "stats": { "manaMax": 30, "manaRegen": 1.0 } } },
+    { "id": "bounty", "name": "Наёмник", "description": "+20% опыта за убийства.", "effects": { "xpMultiplier": 1.2 } }
+  ]
+}

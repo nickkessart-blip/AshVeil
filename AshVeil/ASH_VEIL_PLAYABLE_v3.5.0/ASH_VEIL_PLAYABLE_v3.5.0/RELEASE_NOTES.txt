@@ -1,0 +1,13 @@
+ASH VEIL 3.5.0 Portable
+
+Eight heroes including reconstructed Striker, Bulwark and Flatline archetypes.
+Animated Quaternius models, hand-attached Kenney weapons, model-based portraits.
+Real swept projectiles, delayed cursor-targeted AoE, support healing and buffs.
+Two capturable drone camps, three reinforcements per capture, four health pickups.
+A* navigation, behavior-tree movement, drone tower bypass and tower retaliation.
+All 120 offered talent variants have real state effects and duplicate protection.
+Readable textured city, sidewalks, ruins, static geometry batching and lower ground mesh cost.
+Pause, saved graphics/audio options, original local music loop and synthesized combat audio.
+Preserves tier A-F equipment, 36 modules, three saved plans and local match history.
+308 Node assertions and 35 browser scenarios passed. Windows launcher not natively tested here.
+Sources and licenses are included. This is a fan offline reconstruction, not the original server.

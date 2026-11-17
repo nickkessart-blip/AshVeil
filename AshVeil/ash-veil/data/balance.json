@@ -1,0 +1,69 @@
+{
+  "progression": {
+    "maxLevel": 15,
+    "talentLevels": [3, 6, 9, 12, 15],
+    "ultLevel": 4,
+    "xpBase": 100,
+    "xpGrowth": 1.25,
+    "xpPerSecond": 2,
+    "xpPerDummy": 100,
+    "xpPerTower": 250,
+    "xpPerNexus": 500,
+    "xpPerMinion": 50,
+    "debugXpKey": "KeyX",
+    "debugXpAmount": 150
+  },
+  "minions": {
+    "waveInterval": 30,
+    "waveOffsetInitial": 3,
+    "debugSpawnKey": "KeyO",
+    "meleeCount": 3,
+    "rangedCount": 1,
+    "melee": {
+      "maxHp": 120,
+      "attackDamage": 5,
+      "attackRange": 1.4,
+      "attackSpeed": 0.8,
+      "moveSpeed": 4.5,
+      "armor": 1,
+      "radius": 0.5,
+      "height": 1.6,
+      "colorBlue": 8868546,
+      "colorRed": 12737114
+    },
+    "ranged": {
+      "maxHp": 90,
+      "attackDamage": 6,
+      "attackRange": 5.0,
+      "attackSpeed": 0.7,
+      "moveSpeed": 4.2,
+      "armor": 0,
+      "radius": 0.45,
+      "height": 1.5,
+      "colorBlue": 8022722,
+      "colorRed": 12737178
+    }
+  },
+  "dash": {
+    "key": "Space",
+    "distance": 4.5,
+    "duration": 0.15,
+    "cooldown": 5
+  },
+  "gameplay": {
+    "highGroundMissChance": 0.25,
+    "highGroundThreshold": 0.8,
+    "nightSpeedMult": 1.1,
+    "nightVisionMult": 0.75,
+    "dayFogAlpha": 0.15,
+    "nightFogAlpha": 0.65
+  },
+  "boss": {
+    "spawnTime": 300,
+    "maxHp": 3000,
+    "damage": 80,
+    "range": 3.5,
+    "buffDuration": 60,
+    "buffMult": 1.15
+  }
+}

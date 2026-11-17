@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ash-veil-portable@3.6.0 test
+> node tests/equipment.mjs && node tests/simulation.mjs && node tests/navigation-cache.mjs && node tests/obstacle-index.mjs
+
+PASS 282 checks: 36 modules, all six tiers, duplicate/death/level guards, bot parity, persistence, combat integration and source controls.
+PASS 26 simulation checks: projectile flight, nearest hit, friendly filtering, piercing, dodge, swept collision, walls, navigation, bounds and limits.
+PASS 5 navigation cache equivalence checks
+PASS 14 obstacle-index equivalence checks (12234 points, 1206 rays against original linear rules)

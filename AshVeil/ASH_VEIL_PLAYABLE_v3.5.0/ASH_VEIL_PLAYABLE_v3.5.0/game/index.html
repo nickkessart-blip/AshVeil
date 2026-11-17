@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ash Veil 3.4.0 // Sentinel Client</title>
+  <link rel="icon" href="/assets/ui/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <script type="importmap">
+  {"imports":{"three":"/vendor/three.module.js"}}
+  </script>
+  <script>
+    window.addEventListener('error', function(e){
+      var box=document.getElementById('boot-error'); if(!box) return;
+      box.style.display='block'; box.textContent='Ошибка запуска: '+(e.message||'неизвестная ошибка');
+    });
+    window.addEventListener('unhandledrejection', function(e){
+      var box=document.getElementById('boot-error'); if(!box) return;
+      box.style.display='block'; box.textContent='Ошибка запуска: '+((e.reason&&e.reason.message)||e.reason||'неизвестная ошибка');
+    });
+  </script>
+</head>
+<body>
+  <div id="boot-error" style="display:none;position:fixed;z-index:999999;left:16px;right:16px;top:16px;padding:14px 18px;background:#4a0b0b;color:#fff;border:1px solid #ff6b6b;font:14px Consolas,monospace"></div>
+  <canvas id="game-canvas"></canvas>
+  <canvas id="fow-canvas"></canvas>
+  <div id="world-ui"></div>
+  <div id="hud-debug"></div>
+  <div id="crosshair"></div>
+  <div id="talent-picker" class="hidden"></div>
+  <div id="loadout-screen" class="hidden"></div>
+  <div id="equipment-picker" class="hidden"></div>
+  <div id="client-panel" class="hidden"></div>
+
+  <div id="scoreboard" class="hidden">
+    <h3>SCOREBOARD</h3>
+    <div class="sb-row"><span>Kills:</span> <span id="sb-kills">0</span></div>
+    <div class="sb-row"><span>Deaths:</span> <span id="sb-deaths">0</span></div>
+    <div class="sb-row"><span>Level:</span> <span id="sb-level">1</span></div>
+  </div>
+
+  <!-- Меню теперь прописано прямо здесь -->
+  <div id="main-menu" class="fullscreen-ui hidden">
+    <div class="mm-bg-fade"></div>
+    
+    <div class="mm-topbar">
+      <div class="mm-profile">
+        <div class="mm-avatar"></div>
+        <div class="mm-userinfo">
+          <div class="mm-username">PLAYER_01</div>
+          <div class="mm-level">ЛОКАЛЬНЫЙ ПРОФИЛЬ</div>
+        </div>
+      </div>
+      
+      <div class="mm-tabs">
+        <div class="mm-tab">ГРУППА</div>
+        <div class="mm-tab">МИССИИ</div>
+        <div class="mm-tab">МАГАЗИН</div>
+        <div class="mm-tab active">АРСЕНАЛ</div>
+        <div class="mm-tab">МАСТЕРСКАЯ</div>
+        <div class="mm-tab">ЭКИПИРОВКИ</div>
+        <div class="mm-tab">ПРОФИЛЬ</div>
+      </div>
+
+      <div class="mm-currencies">
+        <div class="mm-curr mm-curr-blue" title="Модулей в офлайн-каталоге"><span>▣</span> <b id="mm-catalog-count">36</b></div>
+        <div class="mm-curr mm-curr-gold" title="Сохранённых наборов"><span>▤</span> <b id="mm-presets-count">3</b></div>
+      </div>
+    </div>
+
+    <div class="mm-content">
+      <div class="mm-panel mm-skills-panel">
+        <div class="mm-panel-title">СТРАЖ // НАВЫКИ</div>
+        <div class="mm-skills-list" id="mm-skills-list"></div>
+      </div>
+
+      <div class="mm-center-void"></div>
+
+      <div class="mm-panel mm-info-panel">
+        <div class="mm-hero-header">
+          <h1 id="mm-hero-name">ЗАГРУЗКА...</h1>
+          <div class="mm-hero-role" id="mm-hero-role">РОЛЬ</div>
+        </div>
+        <div class="mm-hero-lore" id="mm-hero-lore">Описание...</div>
+        
+        <div class="mm-panel-title" style="margin-top:30px">ХАРАКТЕРИСТИКИ</div>
+        <div class="mm-stats-grid" id="mm-stats-grid"></div>
+      </div>
+    </div>
+
+    <div class="mm-bottom-bar">
+      <div class="mm-carousel" id="mm-carousel"></div>
+      <button class="mm-play-btn" id="mm-btn-play">В БОЙ</button>
+    </div>
+  </div>
+
+  <div id="result-screen" class="fullscreen-ui hidden">
+    <h1 id="result-title">VICTORY</h1>
+    <div id="result-stats"></div>
+    <button id="btn-play-again" class="ui-btn">PLAY AGAIN</button>
+  </div>
+
+  <div id="reload-hint" class="hidden">Герои обновлены — перезагрузка…</div>
+  <script type="module" src="/js/main.js?v=3.4.0"></script>
+</body>
+</html>

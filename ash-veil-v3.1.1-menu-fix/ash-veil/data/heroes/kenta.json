@@ -1,0 +1,93 @@
+{
+  "id": "kenta",
+  "name": "Кэнта «Бесплотный»",
+  "role": "assassin",
+  "lore": "Тень, отброшенная светом. Бьёт раньше, чем жертва успевает обернуться.",
+  "portrait": "assets/portraits/kenta.png",
+  "stats": {
+    "maxHp": 480,
+    "hpRegen": 2.5,
+    "attackDamage": 62,
+    "attackSpeed": 1.35,
+    "attackRange": 1.6,
+    "moveSpeed": 6.5,
+    "armor": 6,
+    "magicResist": 6,
+    "manaMax": 220,
+    "manaRegen": 5
+  },
+  "abilities": {
+    "passive": {
+      "id": "assassin_sense",
+      "name": "Чутьё убийцы",
+      "description": "Раз в 10 сек автоматически уклоняется от атаки.",
+      "template": "passive_timer",
+      "params": { "cooldown": 10, "effect": "evade" }
+    },
+    "lmb": {
+      "id": "shadow_slash",
+      "name": "Теневой удар",
+      "template": "arc",
+      "params": { "arcDeg": 50, "range": 1.6, "damageMult": 1 }
+    },
+    "rmb": {
+      "id": "kunai",
+      "name": "Кунаи",
+      "template": "projectile",
+      "params": { "range": 7, "damage": 70, "cooldown": 5, "manaCost": 30 }
+    },
+    "q": {
+      "id": "shadow_step",
+      "name": "Шаг в тень",
+      "template": "dash",
+      "params": { "range": 5, "forward": true, "cooldown": 9, "manaCost": 30 }
+    },
+    "e": {
+      "id": "stance_swap",
+      "name": "Стойка",
+      "description": "Переключение между клинком и тенью. Тень: +30% скорости, −15% урона.",
+      "template": "toggle",
+      "params": { "cooldown": 1, "manaCost": 0 }
+    },
+    "f": {
+      "id": "dance_of_shadows",
+      "name": "Танец теней",
+      "description": "Конус тьмы, оглушает.",
+      "template": "cone",
+      "params": {
+        "range": 6, "arcDeg": 70, "damage": 180,
+        "stunDur": 0.4, "cooldown": 60, "manaCost": 90, "unlockLevel": 4
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      { "id": "kenta_rmb_cd", "name": "Быстрые руки", "description": "КД Кунаев −1.5с." },
+      { "id": "kenta_lmb_wide", "name": "Широкий удар", "description": "Дуга ЛКМ +15°." },
+      { "id": "kenta_passive_cd", "name": "Обострённое чутьё", "description": "Пассив каждые 7с вместо 10." }
+    ],
+    "6": [
+      { "id": "kenta_dash_far", "name": "Дальний шаг", "description": "Дистанция Q +1.5." },
+      { "id": "kenta_rmb_dmg", "name": "Точный бросок", "description": "Урон Кунаев +20." },
+      { "id": "kenta_shadow_speed", "name": "Скорость тени", "description": "Скорость в теневой стойке +20%." }
+    ],
+    "9": [
+      { "id": "kenta_f_wide", "name": "Широкая тьма", "description": "Дуга F +20°." },
+      { "id": "kenta_stun_long", "name": "Глубокий шок", "description": "Стан F +0.3с." },
+      { "id": "kenta_hp", "name": "Стойкость", "description": "+80 HP." }
+    ],
+    "12": [
+      { "id": "kenta_blade_dmg", "name": "Клинок убийцы", "description": "В стойке клинка +15% урона." },
+      { "id": "kenta_q_cd", "name": "Неуловимый", "description": "КД Q −3с." },
+      { "id": "kenta_f_dmg", "name": "Ярость тени", "description": "Урон F +60." }
+    ],
+    "15": [
+      { "id": "kenta_execute", "name": "Казнь", "description": "Кунаи +50% урона по цели с HP<30%." },
+      { "id": "kenta_shadow_full", "name": "Полная тень", "description": "Теневая стойка даёт +50% скорости." },
+      { "id": "kenta_f_free", "name": "Мастер танца", "description": "F стоит 0 маны, КД −20с." }
+    ]
+  },
+  "skins": [
+    { "id": "default", "name": "Кэнта", "rarity": "common" }
+  ]
+}

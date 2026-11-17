@@ -1,0 +1,219 @@
+{
+  "id": "rin",
+  "name": "Рин",
+  "role": "ranger",
+  "lore": "Лучница из клана Шепчущих Ветров. Её стрелы находят цель даже сквозь туман.",
+  "stats": {
+    "maxHp": 520,
+    "hpRegen": 2.0,
+    "attackDamage": 55,
+    "attackSpeed": 1.2,
+    "attackRange": 7.5,
+    "moveSpeed": 6.2,
+    "armor": 8,
+    "magicResist": 10,
+    "manaMax": 280,
+    "manaRegen": 5
+  },
+  "abilities": {
+    "lmb": {
+      "id": "arrow_shot",
+      "name": "Выстрел",
+      "template": "projectile",
+      "params": {
+        "range": 8.0,
+        "damage": 55,
+        "speed": 26
+      }
+    },
+    "rmb": {
+      "id": "arrow_rain",
+      "name": "Дождь стрел",
+      "template": "aoe_circle",
+      "params": {
+        "range": 7.0,
+        "radius": 2.5,
+        "damage": 70,
+        "cooldown": 7,
+        "manaCost": 40,
+        "delay": 0.45
+      }
+    },
+    "q": {
+      "id": "multishot",
+      "name": "Веер стрел",
+      "template": "cone",
+      "params": {
+        "range": 7.0,
+        "arcDeg": 90,
+        "damage": 40,
+        "cooldown": 10,
+        "manaCost": 35
+      }
+    },
+    "e": {
+      "id": "roll_back",
+      "name": "Отскок",
+      "template": "dash",
+      "params": {
+        "range": 4.5,
+        "cooldown": 8,
+        "manaCost": 20
+      }
+    },
+    "f": {
+      "id": "sniper_shot",
+      "name": "Снайперский выстрел",
+      "template": "projectile",
+      "params": {
+        "range": 18.0,
+        "damage": 250,
+        "cooldown": 50,
+        "manaCost": 100,
+        "unlockLevel": 6,
+        "speed": 26
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      {
+        "id": "rain_wide",
+        "name": "Широкий дождь",
+        "description": "Радиус дождя +1.0",
+        "params": {
+          "radiusBonus": 1.0
+        }
+      },
+      {
+        "id": "multishot_hot",
+        "name": "Горящие стрелы",
+        "description": "Веер наносит +20 урона",
+        "params": {
+          "damageBonus": 20
+        }
+      },
+      {
+        "id": "roll_cd",
+        "name": "Быстрый отскок",
+        "description": "КД отскока -2 сек",
+        "params": {
+          "cdBonus": -2
+        }
+      }
+    ],
+    "6": [
+      {
+        "id": "sniper_pierce",
+        "name": "Пробивающий выстрел",
+        "description": "Снайперский выстрел пробивает насквозь",
+        "params": {
+          "pierce": true
+        }
+      },
+      {
+        "id": "lmb_speed",
+        "name": "Скорость рук",
+        "description": "Скорость атаки +20%",
+        "params": {
+          "attackSpeedMult": 1.2
+        }
+      },
+      {
+        "id": "rain_burn",
+        "name": "Огненный дождь",
+        "description": "Дождь стрел поджигает (20 dps на 3с)",
+        "params": {
+          "burnDps": 20,
+          "burnDur": 3
+        }
+      }
+    ],
+    "9": [
+      {
+        "id": "q_mana",
+        "name": "Экономия маны",
+        "description": "Стоимость всех способностей -20%",
+        "params": {
+          "manaCostMult": 0.8
+        }
+      },
+      {
+        "id": "hp_shield",
+        "name": "Защитный плащ",
+        "description": "При падении HP ниже 50% дает щит 100",
+        "params": {
+          "autoShield": 100
+        }
+      },
+      {
+        "id": "lmb_range",
+        "name": "Дальний глаз",
+        "description": "Дальность автоатаки +2.0",
+        "params": {
+          "rangeBonus": 2.0
+        }
+      }
+    ],
+    "12": [
+      {
+        "id": "sniper_cd",
+        "name": "Смертельный фокус",
+        "description": "КД снайперского -20 сек",
+        "params": {
+          "cdBonus": -20
+        }
+      },
+      {
+        "id": "roll_shield",
+        "name": "Неуловимый",
+        "description": "Отскок дает щит 80 на 2 сек",
+        "params": {
+          "shieldOnDash": 80
+        }
+      },
+      {
+        "id": "rain_cd",
+        "name": "Ливень",
+        "description": "КД дождя -3 сек",
+        "params": {
+          "cdBonus": -3
+        }
+      }
+    ],
+    "15": [
+      {
+        "id": "sniper_execute",
+        "name": "Казнь",
+        "description": "Снайперский наносит +50% урона по целям с HP < 30%",
+        "params": {
+          "execute": true
+        }
+      },
+      {
+        "id": "multishot_double",
+        "name": "Двойной веер",
+        "description": "Веер стреляет дважды",
+        "params": {
+          "doubleCast": true
+        }
+      },
+      {
+        "id": "wind_rider",
+        "name": "Ветряной шаг",
+        "description": "Скорость движения +15%",
+        "params": {
+          "moveSpeedMult": 1.15
+        }
+      }
+    ]
+  },
+  "skins": [
+    {
+      "id": "default",
+      "name": "Рин",
+      "rarity": "common"
+    }
+  ],
+  "portrait": "assets/portraits/rin.webp"
+}

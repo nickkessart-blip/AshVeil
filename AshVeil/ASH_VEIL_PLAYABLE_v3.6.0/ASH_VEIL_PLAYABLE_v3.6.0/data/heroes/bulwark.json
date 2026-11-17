@@ -1,0 +1,285 @@
+{
+  "id": "bulwark",
+  "name": "Bulwark",
+  "role": "tank",
+  "lore": "Тяжёлый защитник передней линии. Электрические разряды, импульсный щит и перегрузка удерживают противника рядом с союзниками.",
+  "stats": {
+    "maxHp": 860,
+    "hpRegen": 4,
+    "attackDamage": 41,
+    "attackSpeed": 1,
+    "attackRange": 1.9,
+    "moveSpeed": 5.1,
+    "armor": 24,
+    "magicResist": 8,
+    "manaMax": 300,
+    "manaRegen": 5
+  },
+  "abilities": {
+    "passive": {
+      "id": "impulse_shield",
+      "name": "Импульсная защита",
+      "description": "радиус 5 м · +5 брони вблизи врага",
+      "template": "passive_timer",
+      "params": {
+        "armorNearEnemies": 5,
+        "radius": 5
+      }
+    },
+    "lmb": {
+      "id": "electric_baton",
+      "name": "Электрическая дубинка",
+      "description": "2 м",
+      "template": "arc",
+      "params": {
+        "range": 2,
+        "arcDeg": 80,
+        "damageMult": 1
+      }
+    },
+    "rmb": {
+      "id": "electric_bola",
+      "name": "Электрическая бола",
+      "description": "65 урона · 9 м · радиус 0.2 м · замедление 45% · КД 8 с · 35 энергии",
+      "template": "projectile",
+      "params": {
+        "range": 9,
+        "damage": 65,
+        "speed": 16,
+        "radius": 0.2,
+        "slowPct": 0.45,
+        "slowDur": 2,
+        "cooldown": 8,
+        "manaCost": 35
+      }
+    },
+    "q": {
+      "id": "shock_disruptor",
+      "name": "Шоковый разряд",
+      "description": "85 урона · 4 м · стан 0.7 с · КД 11 с · 45 энергии",
+      "template": "cone",
+      "params": {
+        "range": 4,
+        "arcDeg": 110,
+        "damage": 85,
+        "stunDur": 0.7,
+        "cooldown": 11,
+        "manaCost": 45
+      }
+    },
+    "e": {
+      "id": "surge_protection",
+      "name": "Защита от перегрузки",
+      "description": "190 щита · 4 с · КД 14 с · 40 энергии",
+      "template": "shield",
+      "params": {
+        "shieldAmount": 190,
+        "duration": 4,
+        "cooldown": 14,
+        "manaCost": 40
+      }
+    },
+    "f": {
+      "id": "overload",
+      "name": "Перегрузка",
+      "description": "185 урона · радиус 5 м · стан 1.25 с · КД 60 с · 105 энергии",
+      "template": "aoe_circle",
+      "params": {
+        "range": 0,
+        "radius": 5,
+        "damage": 185,
+        "delay": 0.5,
+        "stunDur": 1.25,
+        "cooldown": 60,
+        "manaCost": 105,
+        "unlockLevel": 6
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      {
+        "id": "bulwark_health_3",
+        "name": "Усиленная защита",
+        "description": "+60 здоровья, +2 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 60,
+            "armor": 2
+          }
+        }
+      },
+      {
+        "id": "bulwark_power_3",
+        "name": "Боевая калибровка",
+        "description": "+5 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 5,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "bulwark_energy_3",
+        "name": "Энергоконтур",
+        "description": "+30 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 30,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "6": [
+      {
+        "id": "bulwark_health_6",
+        "name": "Усиленная защита",
+        "description": "+75 здоровья, +3 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 75,
+            "armor": 3
+          }
+        }
+      },
+      {
+        "id": "bulwark_power_6",
+        "name": "Боевая калибровка",
+        "description": "+7 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 7,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "bulwark_energy_6",
+        "name": "Энергоконтур",
+        "description": "+35 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 35,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "9": [
+      {
+        "id": "bulwark_health_9",
+        "name": "Усиленная защита",
+        "description": "+90 здоровья, +4 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 90,
+            "armor": 4
+          }
+        }
+      },
+      {
+        "id": "bulwark_power_9",
+        "name": "Боевая калибровка",
+        "description": "+9 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 9,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "bulwark_energy_9",
+        "name": "Энергоконтур",
+        "description": "+40 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 40,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "12": [
+      {
+        "id": "bulwark_health_12",
+        "name": "Усиленная защита",
+        "description": "+105 здоровья, +5 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 105,
+            "armor": 5
+          }
+        }
+      },
+      {
+        "id": "bulwark_power_12",
+        "name": "Боевая калибровка",
+        "description": "+11 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 11,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "bulwark_energy_12",
+        "name": "Энергоконтур",
+        "description": "+45 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 45,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "15": [
+      {
+        "id": "bulwark_health_15",
+        "name": "Усиленная защита",
+        "description": "+120 здоровья, +6 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 120,
+            "armor": 6
+          }
+        }
+      },
+      {
+        "id": "bulwark_power_15",
+        "name": "Боевая калибровка",
+        "description": "+13 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 13,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "bulwark_energy_15",
+        "name": "Энергоконтур",
+        "description": "+50 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 50,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ]
+  },
+  "skins": [
+    {
+      "id": "default",
+      "name": "Полевой комплект",
+      "rarity": "common"
+    }
+  ],
+  "reference": "Fan reconstruction from surviving ability descriptions; Ash Veil numbers and models.",
+  "portrait": "assets/portraits/bulwark.webp"
+}

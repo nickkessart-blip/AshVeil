@@ -1,0 +1,84 @@
+{
+  "passed": 31,
+  "passes": [
+    "NPC wall blocks blue",
+    "NPC wall blocks red",
+    "NPC ranged shot has real flight",
+    "NPC projectile hits on open line",
+    "Tower respects cover",
+    "Nexus protected with six towers",
+    "Inner tower protected by outer",
+    "One fallen tower does not open Nexus",
+    "Full lane breach opens Nexus",
+    "Structure guard rewards accompanying drones",
+    "Reward timer runs while dead",
+    "Reward timer clamps at zero",
+    "Silver stance works against machines",
+    "Healing counts effective HP only",
+    "Boss telegraphs ranged response",
+    "Stationary ranged attacker takes damage",
+    "Boss telegraphs ranged response",
+    "Boss cannon can be dodged",
+    "Director sends a pair to a neutral camp",
+    "Base defense overrides neutral missions",
+    "Active drones per lane stay bounded",
+    "Exact timeout tie is a draw",
+    "Score tiebreak is symmetric",
+    "Save export/import round trip",
+    "Invalid import leaves data intact",
+    "Objective active after spawn",
+    "Boss separate from camps",
+    "Boss death enters cooldown",
+    "HUD never calls defeated boss active",
+    "Draw result screen",
+    "All six training stages complete with real attack and defense; diagnostic movement/camp completion"
+  ],
+  "errors": [],
+  "training": {
+    "attackPhase": 3,
+    "skillPhase": 4,
+    "phase": 6,
+    "result": {
+      "winner": "blue",
+      "reason": "training-complete",
+      "time": 6.866666666666653
+    },
+    "guideVisible": false,
+    "hp": 558.1527272727326,
+    "dead": false,
+    "casts": {
+      "lmb": 13,
+      "rmb": 1
+    },
+    "metrics": {
+      "heroDamage": 0,
+      "structureDamage": 0,
+      "neutralDamage": 52,
+      "healing": 0,
+      "shielding": 0,
+      "defenseDamage": 592,
+      "captures": 1
+    },
+    "enemies": [
+      {
+        "hp": 0,
+        "x": 45.51655554353656,
+        "z": 84.73370599708949
+      },
+      {
+        "hp": 0,
+        "x": 46.212166601318096,
+        "z": 84.1626322222652
+      },
+      {
+        "hp": 0,
+        "x": 44.40077446790894,
+        "z": 85.25113859451487
+      }
+    ],
+    "hero": {
+      "x": 43,
+      "z": 80
+    }
+  }
+}

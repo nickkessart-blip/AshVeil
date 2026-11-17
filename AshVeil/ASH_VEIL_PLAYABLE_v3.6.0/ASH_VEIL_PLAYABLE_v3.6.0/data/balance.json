@@ -1,0 +1,230 @@
+{
+  "progression": {
+    "maxLevel": 15,
+    "talentLevels": [
+      3,
+      6,
+      9,
+      12,
+      15
+    ],
+    "ultLevel": 6,
+    "xpBase": 100,
+    "xpGrowth": 1.25,
+    "xpPerSecond": 1.5,
+    "xpPerDummy": 100,
+    "xpPerTower": 180,
+    "xpPerNexus": 500,
+    "xpPerMinion": 18,
+    "debugXpKey": "KeyX",
+    "debugXpAmount": 150,
+    "xpPerHero": 100
+  },
+  "minions": {
+    "waveInterval": 25,
+    "waveOffsetInitial": 4,
+    "debugSpawnKey": "KeyO",
+    "meleeCount": 3,
+    "rangedCount": 1,
+    "melee": {
+      "maxHp": 120,
+      "attackDamage": 5,
+      "attackRange": 1.4,
+      "attackSpeed": 0.8,
+      "moveSpeed": 4.5,
+      "armor": 1,
+      "radius": 0.5,
+      "height": 1.6,
+      "colorBlue": 8868546,
+      "colorRed": 12737114
+    },
+    "ranged": {
+      "maxHp": 90,
+      "attackDamage": 6,
+      "attackRange": 5.0,
+      "attackSpeed": 0.7,
+      "moveSpeed": 4.2,
+      "armor": 0,
+      "radius": 0.45,
+      "height": 1.5,
+      "colorBlue": 8022722,
+      "colorRed": 12737178
+    },
+    "activePerLane": 24
+  },
+  "dash": {
+    "key": "Space",
+    "distance": 4.5,
+    "duration": 0.15,
+    "cooldown": 5
+  },
+  "gameplay": {
+    "highGroundMissChance": 0.25,
+    "highGroundThreshold": 0.8,
+    "nightSpeedMult": 1.0,
+    "nightVisionMult": 1.0,
+    "dayFogAlpha": 0.1,
+    "nightFogAlpha": 0.28
+  },
+  "boss": {
+    "spawnTime": 180,
+    "maxHp": 3000,
+    "damage": 80,
+    "range": 3.5,
+    "buffDuration": 60,
+    "buffMult": 1.15,
+    "position": [
+      80,
+      16
+    ],
+    "respawnTime": 180,
+    "aggroRange": 14,
+    "attackCooldown": 2.8,
+    "telegraphDuration": 1.15,
+    "blastRadius": 2.4,
+    "resetDelay": 8,
+    "resetRegen": 0.12
+  },
+  "projectiles": {
+    "speed": 26,
+    "radius": 0.13,
+    "limit": 140
+  },
+  "ai": {
+    "thinkInterval": 0.35,
+    "sightRange": 14,
+    "retreatHealth": 0.3,
+    "recoverHealth": 0.72,
+    "pathRefresh": 0.8,
+    "strategyInterval": 2,
+    "defenseRadius": 24,
+    "objectiveStart": 45,
+    "objectiveHealth": 0.68,
+    "objectiveCooldown": 12,
+    "objectivePairRadius": 36
+  },
+  "pickups": {
+    "respawn": 28,
+    "healFraction": 0.24,
+    "manaFraction": 0.22,
+    "radius": 1.4,
+    "positions": [
+      [
+        56,
+        104
+      ],
+      [
+        104,
+        56
+      ],
+      [
+        56,
+        56
+      ],
+      [
+        104,
+        104
+      ]
+    ]
+  },
+  "vision": {
+    "hero": 20,
+    "tower": 18,
+    "minion": 12,
+    "interval": 0.16
+  },
+  "structures": {
+    "towerHp": 1900,
+    "towerRange": 9.5,
+    "towerDamage": 75,
+    "towerCooldown": 1.35,
+    "aggroMemory": 3,
+    "nexusHp": 8000,
+    "baseDangerRange": 22,
+    "baseAlertDuration": 4,
+    "heroDamageWithoutWave": 0.45,
+    "waveSupportRadius": 12
+  },
+  "camps": {
+    "positions": [
+      [
+        80,
+        105
+      ],
+      [
+        80,
+        55
+      ]
+    ],
+    "guardCount": 2,
+    "guardHp": 230,
+    "guardDamage": 14,
+    "guardRange": 7,
+    "respawn": 90,
+    "rewardCount": 3,
+    "rewardHp": 290,
+    "rewardDamage": 12,
+    "xp": 150
+  },
+  "match": {
+    "duration": 1200,
+    "teamSize": 5,
+    "mvpWeights": {
+      "heroDamage": 1,
+      "structureDamage": 1.5,
+      "healing": 1,
+      "shielding": 1,
+      "defenseDamage": 0.5,
+      "captures": 250
+    }
+  },
+  "telemetry": {
+    "maxEvents": 2000
+  },
+  "training": {
+    "moveDistance": 4,
+    "dummyPosition": [
+      55,
+      86
+    ],
+    "dummyHp": 5000,
+    "defenseCount": 3,
+    "defenseDroneHp": 180,
+    "defensePosition": [
+      49,
+      86
+    ],
+    "defenseSpacing": 1.5,
+    "regroupRange": 12,
+    "stages": [
+      [
+        "Движение",
+        "Пройдите несколько шагов клавишами WASD. Прицел остаётся на мыши."
+      ],
+      [
+        "Подготовка и выбор",
+        "Выберите один модуль A: только он начнёт действовать в этом бою."
+      ],
+      [
+        "Прицельная стрельба",
+        "Попадите ЛКМ по учебной мишени рядом с базой."
+      ],
+      [
+        "Способность",
+        "Направьте прицел к мишени и нажмите ПКМ: граната взрывается после предупреждения."
+      ],
+      [
+        "Нейтральный лагерь",
+        "Идите к золотому ромбу на миникарте. Уничтожьте двух охранников и получите подкрепление."
+      ],
+      [
+        "Защита базы",
+        "Вернитесь к золотому ромбу у базы. Отбейте учебных дронов."
+      ],
+      [
+        "Обучение завершено",
+        "Теперь доступны обычные операции."
+      ]
+    ]
+  }
+}

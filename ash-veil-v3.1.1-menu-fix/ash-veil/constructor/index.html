@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ash Veil — Constructor</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sb-header">
+        <h2>ASH VEIL</h2>
+        <div class="sb-sub">Constructor v0.6</div>
+      </div>
+      <button id="open-folder" class="sb-btn primary">📂 Открыть папку heroes</button>
+      <div id="folder-status" class="sb-status">папка не выбрана</div>
+      <button id="open-saves" class="sb-btn">🗂 Открыть папку saves</button>
+      <div id="saves-status" class="sb-status">папка не выбрана</div>
+      <button id="save-hero" class="sb-btn" disabled>💾 Сохранить</button>
+      <div class="undo-redo-row">
+        <button id="undo-btn" class="sb-btn" disabled title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="redo-btn" class="sb-btn" disabled title="Redo (Ctrl+Y)">↷ Redo</button>
+      </div>
+      <div id="save-status" class="sb-status">—</div>
+      <div class="sb-divider"></div>
+      <div id="versions-panel"></div>
+      <div class="sb-divider"></div>
+      <div class="sb-label">Герои</div>
+      <div id="hero-list" class="hero-list"></div>
+    </aside>
+
+    <main id="center">
+      <div id="viewport-wrap">
+        <canvas id="viewport-canvas"></canvas>
+        <div id="viewport-hint">3D-превью героя</div>
+      </div>
+      <div id="tabs">
+        <button class="tab active" data-tab="meta">Meta</button>
+        <button class="tab" data-tab="stats">Stats</button>
+        <button class="tab" data-tab="abilities">Abilities</button>
+        <button class="tab" data-tab="talents">Talents</button>
+        <button class="tab" data-tab="skins">Skins</button>
+        <button class="tab" data-tab="test">Test</button>
+      </div>
+    </main>
+
+    <aside id="editor">
+      <div id="editor-empty" class="editor-hint">
+        Выбери героя слева или открой папку <code>game/js/data/heroes/</code>.
+      </div>
+      <div id="editor-meta" class="editor-pane hidden"></div>
+      <div id="editor-stats" class="editor-pane hidden"></div>
+      <div id="editor-abilities" class="editor-pane hidden"></div>
+      <div id="editor-talents" class="editor-pane hidden"></div>
+      <div id="editor-skins" class="editor-pane hidden"></div>
+      <div id="editor-test" class="editor-pane hidden"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

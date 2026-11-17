@@ -1,0 +1,281 @@
+{
+  "id": "striker",
+  "name": "Striker",
+  "role": "ranger",
+  "lore": "Универсальный штурмовик: винтовка, осколочная граната, ускоренная стрельба и уклонение. Фанатская реконструкция архетипа Shards of War.",
+  "stats": {
+    "maxHp": 580,
+    "hpRegen": 2.4,
+    "attackDamage": 46,
+    "attackSpeed": 2,
+    "attackRange": 9,
+    "moveSpeed": 6.2,
+    "armor": 10,
+    "magicResist": 8,
+    "manaMax": 270,
+    "manaRegen": 5
+  },
+  "abilities": {
+    "passive": {
+      "id": "rapid_recovery",
+      "name": "Быстрое восстановление",
+      "description": "+5 HP/с вне боя",
+      "template": "passive_timer",
+      "params": {
+        "outOfCombatRegen": 5,
+        "delay": 5
+      }
+    },
+    "lmb": {
+      "id": "assault_rifle",
+      "name": "Штурмовая винтовка",
+      "description": "46 урона · 10 м",
+      "template": "projectile",
+      "params": {
+        "range": 10,
+        "damage": 46,
+        "speed": 32
+      }
+    },
+    "rmb": {
+      "id": "frag_grenade",
+      "name": "Осколочная граната",
+      "description": "95 урона · 9 м · радиус 2.8 м · КД 9 с · 40 энергии",
+      "template": "aoe_circle",
+      "params": {
+        "range": 9,
+        "radius": 2.8,
+        "damage": 95,
+        "delay": 0.55,
+        "cooldown": 9,
+        "manaCost": 40
+      }
+    },
+    "q": {
+      "id": "full_auto",
+      "name": "Полный автомат",
+      "description": "3.5 с · темп атак ×1.8 · КД 13 с · 35 энергии",
+      "template": "steroid",
+      "params": {
+        "duration": 3.5,
+        "attackSpeedMult": 1.8,
+        "cooldown": 13,
+        "manaCost": 35
+      }
+    },
+    "e": {
+      "id": "evasive_action",
+      "name": "Уклонение",
+      "description": "3.8 м · КД 8 с · 25 энергии",
+      "template": "dash",
+      "params": {
+        "range": 3.8,
+        "forward": false,
+        "cooldown": 8,
+        "manaCost": 25
+      }
+    },
+    "f": {
+      "id": "headshot",
+      "name": "Контрольный выстрел",
+      "description": "285 урона · 18 м · радиус 0.22 м · КД 55 с · 95 энергии",
+      "template": "projectile",
+      "params": {
+        "range": 18,
+        "damage": 285,
+        "speed": 40,
+        "radius": 0.22,
+        "pierce": false,
+        "cooldown": 55,
+        "manaCost": 95,
+        "unlockLevel": 6
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      {
+        "id": "striker_health_3",
+        "name": "Усиленная защита",
+        "description": "+60 здоровья, +2 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 60,
+            "armor": 2
+          }
+        }
+      },
+      {
+        "id": "striker_power_3",
+        "name": "Боевая калибровка",
+        "description": "+5 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 5,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "striker_energy_3",
+        "name": "Энергоконтур",
+        "description": "+30 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 30,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "6": [
+      {
+        "id": "striker_health_6",
+        "name": "Усиленная защита",
+        "description": "+75 здоровья, +3 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 75,
+            "armor": 3
+          }
+        }
+      },
+      {
+        "id": "striker_power_6",
+        "name": "Боевая калибровка",
+        "description": "+7 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 7,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "striker_energy_6",
+        "name": "Энергоконтур",
+        "description": "+35 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 35,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "9": [
+      {
+        "id": "striker_health_9",
+        "name": "Усиленная защита",
+        "description": "+90 здоровья, +4 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 90,
+            "armor": 4
+          }
+        }
+      },
+      {
+        "id": "striker_power_9",
+        "name": "Боевая калибровка",
+        "description": "+9 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 9,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "striker_energy_9",
+        "name": "Энергоконтур",
+        "description": "+40 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 40,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "12": [
+      {
+        "id": "striker_health_12",
+        "name": "Усиленная защита",
+        "description": "+105 здоровья, +5 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 105,
+            "armor": 5
+          }
+        }
+      },
+      {
+        "id": "striker_power_12",
+        "name": "Боевая калибровка",
+        "description": "+11 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 11,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "striker_energy_12",
+        "name": "Энергоконтур",
+        "description": "+45 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 45,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "15": [
+      {
+        "id": "striker_health_15",
+        "name": "Усиленная защита",
+        "description": "+120 здоровья, +6 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 120,
+            "armor": 6
+          }
+        }
+      },
+      {
+        "id": "striker_power_15",
+        "name": "Боевая калибровка",
+        "description": "+13 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 13,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "striker_energy_15",
+        "name": "Энергоконтур",
+        "description": "+50 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 50,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ]
+  },
+  "skins": [
+    {
+      "id": "default",
+      "name": "Полевой комплект",
+      "rarity": "common"
+    }
+  ],
+  "reference": "Fan reconstruction from surviving ability descriptions; Ash Veil numbers and models.",
+  "portrait": "assets/portraits/striker.webp"
+}

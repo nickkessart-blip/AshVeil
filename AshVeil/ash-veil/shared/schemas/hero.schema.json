@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ash-veil.local/schemas/hero.schema.json",
+  "title": "Ash Veil Hero",
+  "type": "object",
+  "required": ["id", "name", "role", "stats", "abilities", "talents", "skins"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "enum": ["fighter", "woodsman", "ranger", "assassin", "tank"] },
+    "lore": { "type": "string" },
+    "portrait": { "type": "string" },
+    "stats": {
+      "type": "object",
+      "required": ["maxHp", "attackDamage", "moveSpeed"],
+      "properties": {
+        "maxHp": { "type": "number", "minimum": 1 },
+        "hpRegen": { "type": "number", "minimum": 0 },
+        "attackDamage": { "type": "number", "minimum": 0 },
+        "attackSpeed": { "type": "number", "minimum": 0.1 },
+        "attackRange": { "type": "number", "minimum": 0 },
+        "moveSpeed": { "type": "number", "minimum": 0 },
+        "armor": { "type": "number", "minimum": 0 },
+        "magicResist": { "type": "number", "minimum": 0 },
+        "manaMax": { "type": "number", "minimum": 0 },
+        "manaRegen": { "type": "number", "minimum": 0 }
+      }
+    },
+    "abilities": {
+      "type": "object",
+      "required": ["lmb"],
+      "properties": {
+        "passive": { "$ref": "#/definitions/ability" },
+        "lmb": { "$ref": "#/definitions/ability" },
+        "rmb": { "$ref": "#/definitions/ability" },
+        "q": { "$ref": "#/definitions/ability" },
+        "e": { "$ref": "#/definitions/ability" },
+        "f": { "$ref": "#/definitions/ability" }
+      }
+    },
+    "talents": {
+      "type": "object",
+      "properties": {
+        "3": { "$ref": "#/definitions/talentTier" },
+        "6": { "$ref": "#/definitions/talentTier" },
+        "9": { "$ref": "#/definitions/talentTier" },
+        "12": { "$ref": "#/definitions/talentTier" },
+        "15": { "$ref": "#/definitions/talentTier" }
+      }
+    },
+    "skins": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/skin" }
+    }
+  },
+  "definitions": {
+    "ability": {
+      "type": "object",
+      "required": ["id", "name", "template"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "template": {
+          "enum": ["projectile", "arc", "cone", "aoe_circle", "dash", "shield", "buff", "debuff", "summon", "toggle", "passive_timer"]
+        },
+        "params": { "type": "object" },
+        "vfx": { "type": ["string", "null"] },
+        "animation": { "type": ["string", "null"] }
+      }
+    },
+    "talentTier": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "skin": {
+      "type": "object",
+      "required": ["id", "name", "rarity"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rarity": { "enum": ["common", "rare", "epic", "legendary", "mythic"] },
+        "model": { "type": "string" },
+        "vfxOverrides": { "type": "object" },
+        "sfx": { "type": "string" }
+      }
+    }
+  }
+}

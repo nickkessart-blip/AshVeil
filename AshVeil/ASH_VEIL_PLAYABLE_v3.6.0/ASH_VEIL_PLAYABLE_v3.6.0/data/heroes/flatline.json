@@ -1,0 +1,282 @@
+{
+  "id": "flatline",
+  "name": "Flatline",
+  "role": "support",
+  "lore": "Полевой медик. Лечит союзников направленным лучом, замедляет врагов карантинной зоной и спасает команду массовой поддержкой.",
+  "stats": {
+    "maxHp": 550,
+    "hpRegen": 2.4,
+    "attackDamage": 32,
+    "attackSpeed": 1.5,
+    "attackRange": 8,
+    "moveSpeed": 6.2,
+    "armor": 9,
+    "magicResist": 8,
+    "manaMax": 360,
+    "manaRegen": 6.5
+  },
+  "abilities": {
+    "passive": {
+      "id": "possible_side_effects",
+      "name": "Защитная аура",
+      "description": "радиус 6 м · +3 брони ближайшим союзникам",
+      "template": "passive_timer",
+      "params": {
+        "allyArmor": 3,
+        "radius": 6
+      }
+    },
+    "lmb": {
+      "id": "medical_sidearm",
+      "name": "Импульсный пистолет",
+      "description": "32 урона · 9 м",
+      "template": "projectile",
+      "params": {
+        "range": 9,
+        "damage": 32,
+        "speed": 29
+      }
+    },
+    "rmb": {
+      "id": "quarantine",
+      "name": "Карантин",
+      "description": "65 урона · 8 м · радиус 3 м · замедление 35% · КД 9 с · 40 энергии",
+      "template": "aoe_circle",
+      "params": {
+        "range": 8,
+        "radius": 3,
+        "damage": 65,
+        "delay": 0.35,
+        "slowPct": 0.35,
+        "slowDur": 2.5,
+        "cooldown": 9,
+        "manaCost": 40
+      }
+    },
+    "q": {
+      "id": "healing_beam",
+      "name": "Лечебный луч",
+      "description": "100 лечения · 9 м · КД 4 с · 30 энергии",
+      "template": "heal_beam",
+      "params": {
+        "range": 9,
+        "heal": 100,
+        "cooldown": 4,
+        "manaCost": 30
+      }
+    },
+    "e": {
+      "id": "stimulant",
+      "name": "Стимулятор",
+      "description": "4 с · скорость ×1.35 · КД 12 с · 30 энергии",
+      "template": "steroid",
+      "params": {
+        "duration": 4,
+        "speedMult": 1.35,
+        "cooldown": 12,
+        "manaCost": 30
+      }
+    },
+    "f": {
+      "id": "panacea",
+      "name": "Панацея",
+      "description": "235 лечения · 90 щита · радиус 7 м · 3 с · КД 65 с · 110 энергии",
+      "template": "heal_area",
+      "params": {
+        "radius": 7,
+        "heal": 235,
+        "shieldAmount": 90,
+        "duration": 3,
+        "cooldown": 65,
+        "manaCost": 110,
+        "unlockLevel": 6
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      {
+        "id": "flatline_health_3",
+        "name": "Усиленная защита",
+        "description": "+60 здоровья, +2 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 60,
+            "armor": 2
+          }
+        }
+      },
+      {
+        "id": "flatline_power_3",
+        "name": "Боевая калибровка",
+        "description": "+5 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 5,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "flatline_energy_3",
+        "name": "Энергоконтур",
+        "description": "+30 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 30,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "6": [
+      {
+        "id": "flatline_health_6",
+        "name": "Усиленная защита",
+        "description": "+75 здоровья, +3 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 75,
+            "armor": 3
+          }
+        }
+      },
+      {
+        "id": "flatline_power_6",
+        "name": "Боевая калибровка",
+        "description": "+7 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 7,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "flatline_energy_6",
+        "name": "Энергоконтур",
+        "description": "+35 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 35,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "9": [
+      {
+        "id": "flatline_health_9",
+        "name": "Усиленная защита",
+        "description": "+90 здоровья, +4 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 90,
+            "armor": 4
+          }
+        }
+      },
+      {
+        "id": "flatline_power_9",
+        "name": "Боевая калибровка",
+        "description": "+9 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 9,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "flatline_energy_9",
+        "name": "Энергоконтур",
+        "description": "+40 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 40,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "12": [
+      {
+        "id": "flatline_health_12",
+        "name": "Усиленная защита",
+        "description": "+105 здоровья, +5 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 105,
+            "armor": 5
+          }
+        }
+      },
+      {
+        "id": "flatline_power_12",
+        "name": "Боевая калибровка",
+        "description": "+11 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 11,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "flatline_energy_12",
+        "name": "Энергоконтур",
+        "description": "+45 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 45,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ],
+    "15": [
+      {
+        "id": "flatline_health_15",
+        "name": "Усиленная защита",
+        "description": "+120 здоровья, +6 брони",
+        "effects": {
+          "stats": {
+            "maxHp": 120,
+            "armor": 6
+          }
+        }
+      },
+      {
+        "id": "flatline_power_15",
+        "name": "Боевая калибровка",
+        "description": "+13 AD, +0.08 атак/с",
+        "effects": {
+          "stats": {
+            "attackDamage": 13,
+            "attackSpeed": 0.08
+          }
+        }
+      },
+      {
+        "id": "flatline_energy_15",
+        "name": "Энергоконтур",
+        "description": "+50 энергии, +0.6 регенерации",
+        "effects": {
+          "stats": {
+            "manaMax": 50,
+            "manaRegen": 0.6
+          }
+        }
+      }
+    ]
+  },
+  "skins": [
+    {
+      "id": "default",
+      "name": "Полевой комплект",
+      "rarity": "common"
+    }
+  ],
+  "reference": "Fan reconstruction from surviving ability descriptions; Ash Veil numbers and models.",
+  "portrait": "assets/portraits/flatline.webp"
+}
