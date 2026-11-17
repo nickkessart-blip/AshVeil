@@ -1,0 +1,95 @@
+{
+  "id": "atlas",
+  "name": "Атлас Незыблемый",
+  "role": "tank",
+  "lore": "Держит небо на плечах. Горы трескаются под его шагами.",
+  "portrait": "assets/portraits/atlas.png",
+  "stats": {
+    "maxHp": 800,
+    "hpRegen": 5.0,
+    "attackDamage": 38,
+    "attackSpeed": 0.9,
+    "attackRange": 1.8,
+    "moveSpeed": 5.2,
+    "armor": 20,
+    "magicResist": 15,
+    "manaMax": 260,
+    "manaRegen": 4
+  },
+  "abilities": {
+    "lmb": {
+      "id": "heavy_swing",
+      "name": "Тяжёлый взмах",
+      "template": "arc",
+      "params": { "arcDeg": 70, "range": 1.8, "damageMult": 1 }
+    },
+    "rmb": {
+      "id": "shockwave",
+      "name": "Сотрясение",
+      "description": "Конус ударов, короткое оглушение.",
+      "template": "cone",
+      "params": {
+        "range": 4.5, "arcDeg": 60, "damage": 70,
+        "stunDur": 0.3, "cooldown": 9, "manaCost": 40
+      }
+    },
+    "q": {
+      "id": "bastion",
+      "name": "Бастион",
+      "description": "Мощный щит.",
+      "template": "shield",
+      "params": {
+        "shieldAmount": 180, "duration": 5,
+        "cooldown": 16, "manaCost": 50
+      }
+    },
+    "e": {
+      "id": "mountain_stance",
+      "name": "Стойка горы",
+      "description": "Переключение: защита (×1.6 брони, −20% скорости) / атака (норма).",
+      "template": "toggle",
+      "params": { "cooldown": 1, "manaCost": 0 }
+    },
+    "f": {
+      "id": "earthquake",
+      "name": "Землетрясение",
+      "description": "Мощный удар по земле: оглушает и отбрасывает.",
+      "template": "cone",
+      "params": {
+        "range": 6, "arcDeg": 80, "damage": 200,
+        "stunDur": 0.8, "knockback": 80,
+        "cooldown": 70, "manaCost": 100, "unlockLevel": 4
+      }
+    }
+  },
+  "talents": {
+    "3": [
+      { "id": "atlas_q_up", "name": "Толще стены", "description": "Щит Q +60." },
+      { "id": "atlas_rmb_wide", "name": "Шире удар", "description": "Дуга RMB +15°." },
+      { "id": "atlas_hp", "name": "Каменная плоть", "description": "+100 HP." }
+    ],
+    "6": [
+      { "id": "atlas_armor", "name": "Твёрже камня", "description": "+5 брони." },
+      { "id": "atlas_rmb_stun", "name": "Глубокий шок", "description": "Стан RMB +0.3с." },
+      { "id": "atlas_f_dmg", "name": "Ярость гор", "description": "Урон F +50." }
+    ],
+    "9": [
+      { "id": "atlas_stance_buff", "name": "Укреплённая стойка", "description": "В защитной стойке броня ×2.0." },
+      { "id": "atlas_q_cd", "name": "Быстрый бастион", "description": "КД Q −3с." },
+      { "id": "atlas_reg", "name": "Регенерация", "description": "+2 HP/сек." }
+    ],
+    "12": [
+      { "id": "atlas_f_knock", "name": "Мощный удар", "description": "Отбрасывание F +40." },
+      { "id": "atlas_ms", "name": "Горный шаг", "description": "+0.4 скорости." },
+      { "id": "atlas_lmb_dmg", "name": "Тяжёлая рука", "description": "Урон LMB +10." }
+    ],
+    "15": [
+      { "id": "atlas_f_free", "name": "Мастер земли", "description": "F без маны, КД −20с." },
+      { "id": "atlas_q_heal", "name": "Исцеляющий бастион", "description": "Q восстанавливает 100 HP." },
+      { "id": "atlas_unkillable", "name": "Незыблемый", "description": "Реген HP +3/сек." }
+    ]
+  },
+  "skins": [
+    { "id": "default", "name": "Атлас", "rarity": "common" }
+  ]
+}
